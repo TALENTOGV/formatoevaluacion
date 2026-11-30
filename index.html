@@ -1801,14 +1801,6 @@ function renderAvance(){
     <label class="tsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="avQ" placeholder="Buscar ${avTab==='jefe'?'jefe':avTab==='agencia'?'agencia':'departamento'}" value="${esc(avQuery)}"></label></div>
   <div class="list av-jt">${rk}</div>
 
-  ${avSec('06','Conclusiones y próximos pasos','Qué dicen los números y qué sigue')}
-  <div class="card av-narr">${concl}</div>
-  <div class="list av-acts">
-    <div class="av-act"><i>01</i><span><b>Contacto directo a las jefaturas en 0%</b>Notificación personalizada con la lista de su equipo pendiente y fecha compromiso de cierre.</span></div>
-    <div class="av-act"><i>02</i><span><b>Foco en las agencias críticas (&lt;50%)</b>Escalar con la dirección de división correspondiente dado el tamaño de los equipos involucrados.</span></div>
-    <div class="av-act"><i>03</i><span><b>Recuperación por corredores de marca</b>Agrupar agencias de una misma marca con rezago similar para sesiones conjuntas con sus jefaturas.</span></div>
-    <div class="av-act"><i>04</i><span><b>Corte de seguimiento semanal</b>Revisar este tablero cada semana hasta el cierre de campaña para medir la reducción de jefaturas en 0%.</span></div>
-  </div>
   <p class="small muted" style="margin-top:18px">Fuente: hoja "EVALUACIONES 26" del registro de Capital Humano (${ALL.length} colaboradores del periodo). Un colaborador cuenta como evaluado cuando Capital Humano registra su evaluación; las enviadas después del corte aparecen en la siguiente actualización. No se muestran calificaciones.</p>`;
 
   const V=$('#vAvance');
