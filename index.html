@@ -1063,6 +1063,15 @@ function mailText(e){
   });
   if(!e.documentado){ L.push(''); L.push('Nota: puesto no documentado en la Matriz de Ponderación; ponderación asignada por el jefe.'); }
   L.push(''); L.push('El formato firmado se enviará por mensajería interna a '+ENVIO_FISICO.lugar+', Atn. '+ENVIO_FISICO.atn+' – '+ENVIO_FISICO.area+'.');
+  L.push('');
+  L.push('---------- FILA PARA REGISTRO (EVALUACIONES 26) ----------');
+  L.push('Copia la línea de abajo y pégala en la columna L (APLICACIÓN DE EVALUACIÓN) de la fila de '+e.colaborador+':');
+  L.push(regLine(e));
+  return L.join('\n');
+}
+// Fila para pegar en EVALUACIONES 26 desde la columna L (APLICACIÓN DE EVALUACIÓN), separada por tabuladores
+function regLine(e){
+  const {total}=computeTotals(e);
   const clean=t=>String(t??'').replace(/[\t\r\n]+/g,' ').replace(/\s{2,}/g,' ').trim();
   const cap=(t,n)=>{ t=clean(t); return t.length>n ? t.slice(0,n)+'…' : t; };
   const row=['EVALUADO', fmtDate(e.fechaEval)];
@@ -1070,11 +1079,7 @@ function mailText(e){
   row.push(String(r1(total)));
   IND.forEach((x,i)=>{ const ev=clean(e.ind[i].evidencia), ac=clean(e.ind[i].acuerdo); row.push(cap(!e.documentado && ev ? `EVIDENCIA: ${ev}. ${ac}` : ac, 450)); });
   row.push(clasif(total));
-  L.push('');
-  L.push('---------- FILA PARA REGISTRO (EVALUACIONES 26) ----------');
-  L.push('Copia la línea de abajo y pégala en la columna L (APLICACIÓN DE EVALUACIÓN) de la fila de '+e.colaborador+':');
-  L.push(row.join('\t'));
-  return L.join('\n');
+  return row.join('\t');
 }
 function waText(e){
   const {total}=computeTotals(e), L=[];
@@ -1084,6 +1089,9 @@ function waText(e){
   L.push('Jefe inmediato: '+e.jefe);
   L.push('*Calificación: '+r1(total).toFixed(1)+' · '+clasif(total)+'*');
   IND.forEach((x,i)=>{ const c=parseFloat(e.ind[i].cal); L.push(x.k+' '+x.t.replace(/^\d\.\s*/,'').toLowerCase()+': '+c+' → '+r1((parseFloat(e.pond[i])||0)/100*c).toFixed(1)+' de '+e.pond[i]+' pts'); });
+  L.push('');
+  L.push('Fila para registro (EVALUACIONES 26, pegar en columna L):');
+  L.push(regLine(e));
   return L.join('\n');
 }
 function mailSubject(e){ const {total}=computeTotals(e); return `Evaluación de desempeño · ${e.colaborador} · ${r1(total).toFixed(1)} ${clasif(total)}`; }
