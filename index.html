@@ -877,6 +877,45 @@ h1,h2,h3,h4,.mont{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.01em
 .az-panel{bottom:140px}
 .az-hav{background:#fff}
 @media (max-width:640px){.az-pod{width:96px;height:96px}.az-bubble{bottom:106px}.az-panel{bottom:108px}}
+/* desvanecimientos sutiles de fondo + acento del título (como Cumplimiento 2026) */
+body{background-color:#060B1F;background-image:
+  radial-gradient(ellipse 70% 55% at 78% -8%,rgba(46,143,224,.22),transparent 60%),
+  radial-gradient(ellipse 55% 45% at 8% 18%,rgba(127,209,240,.07),transparent 65%),
+  radial-gradient(ellipse 60% 50% at 50% 105%,rgba(28,95,168,.16),transparent 70%),
+  radial-gradient(rgba(127,209,240,.07) 1px,transparent 1px);
+  background-size:100% 100%,100% 100%,100% 100%,18px 18px;background-attachment:fixed}
+.home h1{color:#F4F6FA}
+.home h1 .h1-acc{color:#7FD1F0}
+.top{background:rgba(6,11,31,.72)}
+/* ===== Efecto glass (vidrio esmerilado) ===== */
+:root{--glass:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.015) 60%),rgba(13,22,58,.52);--glass-b:rgba(255,255,255,.12);--glass-sh:inset 0 1px 0 rgba(255,255,255,.09),inset 0 0 0 1px rgba(255,255,255,.02),0 20px 44px -22px rgba(0,0,0,.75)}
+.card:not(.rc):not(.res-card):not(.acc),.how .it,.list,.results,.seg,.tsearch,.rc-board,.modal .box,.next{background:var(--glass)!important;border-color:var(--glass-b)!important;box-shadow:var(--glass-sh)!important;-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+.rc{background:radial-gradient(ellipse at 80% -10%,rgba(46,143,224,.20),transparent 55%),var(--glass)!important;border-color:var(--glass-b)!important;box-shadow:var(--glass-sh)!important;-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%)}
+.res-card{background:linear-gradient(160deg,rgba(46,143,224,.18),rgba(255,255,255,.02) 55%),rgba(13,22,58,.55)!important;border-color:rgba(127,209,240,.28)!important;box-shadow:var(--glass-sh)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.av-kpi.acc{background:linear-gradient(150deg,rgba(46,143,224,.35),rgba(46,143,224,.08)),rgba(13,22,58,.5)!important;border-color:rgba(127,209,240,.35)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.search .box{background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.04)),rgba(30,43,92,.55)!important;border-color:rgba(127,209,240,.35)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 18px 40px -20px rgba(0,0,0,.8)!important;-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+.rc-row,.row{background:transparent}
+.btn:not(.primary):not(.soft):not(.ghost),.row .go,.pager .ib{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.top{background:rgba(6,11,31,.55)!important;-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+/* manchas de color difuminadas detrás del vidrio */
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(90px);pointer-events:none}
+body::before{width:520px;height:520px;right:-120px;top:120px;background:rgba(46,143,224,.18)}
+body::after{width:460px;height:460px;left:-140px;top:55%;background:rgba(127,209,240,.10)}
+/* botón "Evaluar" del siguiente colaborador: visible */
+.next .btn{background:var(--sky)!important;color:#060B1F!important;border-color:var(--sky)!important;box-shadow:0 8px 22px -10px rgba(127,209,240,.8)}
+.next .btn:hover{background:#a6e1f6!important}
+/* listado del equipo: azul grisáceo medio, en armonía con la paleta */
+#teamList{background:linear-gradient(180deg,rgba(150,176,218,.26),rgba(110,136,184,.18))!important;border-color:rgba(160,190,230,.28)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 22px 48px -24px rgba(0,0,0,.8)!important;-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+#teamList .row{border-top-color:rgba(255,255,255,.09)}
+#teamList .row:hover{background:rgba(255,255,255,.07)}
+#teamList .row .nm{color:#F4F6FA}
+#teamList .row .sub{color:rgba(225,233,246,.68)}
+#teamList .av{background:rgba(127,209,240,.16);color:#a9e2f7}
+#teamList .p-pend{background:rgba(255,255,255,.10);color:#d6deec}
+#teamList .row .go{background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.22)!important;color:#e9f1fb!important}
+#teamList .row:hover .go{background:#7FD1F0!important;border-color:#7FD1F0!important;color:#060B1F!important}
+#teamList .muted{color:rgba(225,233,246,.5)}
 </style>
 </head>
 <body>
@@ -908,7 +947,7 @@ h1,h2,h3,h4,.mont{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.01em
 <section id="vPick">
   <div class="home">
     <span class="chip"><i></i>Periodo <b id="periodoTxt">—</b></span>
-    <h1>Evaluación de Desempeño Vanguardia</h1>
+    <h1>Evaluación de Desempeño <span class="h1-acc">Vanguardia</span></h1>
     <div class="search" id="bossCombo">
       <label class="box">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
