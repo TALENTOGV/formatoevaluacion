@@ -946,6 +946,13 @@ body::after{width:460px;height:460px;left:-140px;top:55%;background:rgba(127,209
 .rc-puff{fill:#c9d2e3;opacity:0;transform-box:fill-box;transform-origin:center;animation:rcPuff 1.6s ease-out forwards}
 @keyframes rcPuff{0%{opacity:.9;transform:scale(.5)}55%{opacity:.5}100%{opacity:0;transform:scale(2.4) translate(-4px,-6px)}}
 @media (prefers-reduced-motion:reduce){.rc-body>*,.rc-stand circle{animation:none}}
+/* evaluación: sin reflejos blancos (fondos planos, sin brillo interior) */
+#vEval .card.info,#vEval .card.ind{background:rgba(120,146,194,.22)!important;box-shadow:0 18px 40px -24px rgba(0,0,0,.75)!important;border-color:rgba(160,190,230,.20)!important}
+#vEval .res-card{background:rgba(13,22,58,.6)!important;box-shadow:0 18px 40px -24px rgba(0,0,0,.75)!important}
+#vEval .docs,#vEval .fb{box-shadow:none!important}
+#vEval .scorebox{background:rgba(232,197,71,.10)!important;box-shadow:none!important}
+#vEval .badge{box-shadow:0 6px 16px -8px rgba(46,143,224,.6)!important}
+#vEval .btn:not(.primary){box-shadow:none!important}
 </style>
 </head>
 <body>
