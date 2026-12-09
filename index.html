@@ -1381,7 +1381,7 @@ function renderTeam(){
   team.forEach(c=>{ const s=statusOf(c.id); if(s==='completa'){ comp++; sum+=EVALS[c.id].total||0; } else if(s==='borrador') proc++; if(EVALS[c.id]?.enviadoAt) sent++; });
   const pend=team.length-comp, pct=team.length?Math.round(comp/team.length*100):0;
   const regN=team.filter(c=>c.ev).length;
-  $('#teamProg').innerHTML=`<div class="lbl"><span><b>${comp} de ${team.length}</b> evaluaciones completas</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div><div class="legend"><span><b>${pend-proc}</b> pendientes</span><span><b>${proc}</b> en proceso</span><span><b>${sent}</b> correos a RH</span><span><b>${regN}</b> recibidas por Capital Humano</span>${comp?`<span>Promedio <b>${r1(sum/comp).toFixed(1)}</b></span>`:''}</div>`;
+  $('#teamProg').innerHTML=`<div class="lbl"><span><b>${comp} de ${team.length}</b> evaluaciones completas</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div>`;
   const nx=nextPending(null);
   $('#nextBox').innerHTML = !team.length ? '' : nx
     ? `<div class="next"><span class="av" style="background:rgba(255,255,255,.14);color:#fff">${esc(initials(nx.colaborador))}</span><div><div class="t">${comp?'Siguiente evaluación':'Comienza con'}</div><div class="nm">${esc(nx.colaborador)}</div></div><button class="btn" id="goNext">${statusOf(nx.id)==='borrador'?'Continuar':'Evaluar'} ${IC.arrow}</button></div>`
@@ -1421,9 +1421,8 @@ function renderEval(){
   const pondSum=e.pond.reduce((a,b)=>a+(parseFloat(b)||0),0), cs=e.documentado?[]:candidates(e);
   v.innerHTML = `
   <div class="evalbar">
-    <button class="btn ghost" id="backTeam">${IC.left} Mi equipo</button>
     <div class="who"><span class="av lg">${esc(initials(e.colaborador))}</span><div style="min-width:0"><h2>${esc(e.colaborador)}</h2><div class="sub">${esc(e.puesto)} · ${esc(e.unidad)}</div></div></div>
-    <div class="pager">${i>=0?`<span>${i+1} de ${t.length}</span>`:''}<button class="ib" id="pPrev" ${prev?'':'disabled'} aria-label="Anterior" title="${prev?esc(prev.colaborador):''}">${IC.left}</button><button class="ib" id="pNext" ${next?'':'disabled'} aria-label="Siguiente" title="${next?esc(next.colaborador):''}">${IC.right}</button></div>
+    <div class="pager">${i>=0?`<span>${i+1} de ${t.length}</span>`:''}</div>
   </div>
   <div class="eval-grid">
     <div>
@@ -1479,9 +1478,6 @@ function renderEval(){
     </aside>
   </div>`;
   $('#mbar').innerHTML=`<div class="sc"><b id="mNum">0.0</b><span id="mCls" class="muted">Sin calcular</span></div><button class="btn primary" id="mFinish">${IC.send} Finalizar</button>`;
-  $('#backTeam').onclick=()=>{ commit(); showView('team'); };
-  if(prev) $('#pPrev').onclick=()=>openEval(prev);
-  if(next) $('#pNext').onclick=()=>openEval(next);
   v.querySelectorAll('[data-cal]').forEach(el=>el.addEventListener('input',()=>{ e.ind[+el.dataset.cal].cal=el.value; updateScore(); commit(); }));
   v.querySelectorAll('[data-acu]').forEach(el=>el.addEventListener('input',()=>{ e.ind[+el.dataset.acu].acuerdo=el.value; el.closest('.fb')?.classList.toggle('filled',!!el.value.trim()); commit(); }));
   v.querySelectorAll('[data-evid]').forEach(el=>el.addEventListener('input',()=>{ const k=+el.dataset.evid; e.ind[k].evidencia=el.value; e.docs[k]=el.value; updateScore(); commit(); }));
@@ -1633,7 +1629,6 @@ function renderSend(){
   const dest=`<b>${esc(ENVIO_FISICO.lugar)}</b>, con atención a <b>${esc(ENVIO_FISICO.atn)} – ${esc(ENVIO_FISICO.area)}</b>`;
   $('#vSend').innerHTML=`
   <div class="fin">
-    <button class="btn ghost" id="sBack" style="margin-bottom:12px">${IC.left} Volver a la evaluación</button>
     <div class="card">
       <div class="fin-head">
         <span class="av lg">${esc(initials(e.colaborador))}</span>
@@ -1674,7 +1669,6 @@ function renderSend(){
       ${nx?`<button class="btn ${allDone?'primary':''} lg" id="sNext">Siguiente: ${esc(nx.colaborador)} ${IC.arrow}</button>`:`<span class="small muted">${allDone?'¡Listo! Ya no tienes evaluaciones pendientes.':''}</span>`}
     </div>
   </div>`;
-  $('#sBack').onclick=()=>showView('eval');
   $('#sTeam').onclick=()=>showView('team');
   if(nx) $('#sNext').onclick=()=>openEval(nx);
   $('#fPdf').onclick=dlPdf; $('#fXlsx').onclick=dlXlsx;
@@ -2468,8 +2462,8 @@ function navTargets(){
   const v=VIEW;
   if(v==='team'){ const t=teamOf(currentBoss), cur=current&&t.find(c=>c.id===current.id), nx=cur||nextPending(null)||t[0]||null;
     return {back:['Inicio',()=>goHome()], fwd: nx?['Evaluar a '+nx.colaborador.split(' ')[0],()=>openEval(nx)]:null}; }
-  if(v==='eval') return {back:['Mi equipo',()=>$('#backTeam').click()], fwd:['Finalizar y enviar',()=>$('#bFinish').click()]};
-  if(v==='send'){ const nx=current&&nextPending(current.id); return {back:['Evaluación',()=>$('#sBack').click()], fwd: nx?['Siguiente: '+nx.colaborador.split(' ')[0],()=>openEval(nx)]:['Mi equipo',()=>{ commit(); showView('team'); }]}; }
+  if(v==='eval') return {back:['Mi equipo',()=>{ commit(); showView('team'); }], fwd:['Finalizar y enviar',()=>$('#bFinish').click()]};
+  if(v==='send'){ const nx=current&&nextPending(current.id); return {back:['Evaluación',()=>showView('eval')], fwd: nx?['Siguiente: '+nx.colaborador.split(' ')[0],()=>openEval(nx)]:['Mi equipo',()=>{ commit(); showView('team'); }]}; }
   return null;
 }
 function renderNav(){
