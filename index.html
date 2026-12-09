@@ -953,6 +953,19 @@ body::after{width:460px;height:460px;left:-140px;top:55%;background:rgba(127,209
 #vEval .scorebox{background:rgba(232,197,71,.10)!important;box-shadow:none!important}
 #vEval .badge{box-shadow:0 6px 16px -8px rgba(46,143,224,.6)!important}
 #vEval .btn:not(.primary){box-shadow:none!important}
+/* letra del indicador más protagonista + docs de referencia resaltados + color por calificación */
+#vEval .badge{width:78px;height:78px;font-size:42px;border-radius:20px;box-shadow:0 0 0 4px rgba(127,209,240,.12),0 10px 26px -8px rgba(46,143,224,.75)!important;transition:background .25s,box-shadow .25s}
+#vEval .ind-h h3{font-size:19px}
+#vEval .docs{background:rgba(127,209,240,.10)!important;border:1px solid rgba(127,209,240,.30)!important;border-left:4px solid #7FD1F0!important;border-radius:12px}
+#vEval .docs .dh,#vEval .docs summary,#vEval .docs b:first-child{color:#7FD1F0;font-size:14.5px}
+#vEval .docs{color:#F4F6FA;font-size:14.5px;line-height:1.6}
+.badge[data-lv="top"]{background:linear-gradient(145deg,#7FD1F0,#2E8FE0)!important;box-shadow:0 0 0 4px rgba(127,209,240,.25),0 10px 26px -8px rgba(127,209,240,.9)!important}
+.badge[data-lv="ok"]{background:linear-gradient(145deg,#46d68a,#12a150)!important;box-shadow:0 0 0 4px rgba(52,199,123,.22),0 10px 26px -8px rgba(52,199,123,.8)!important}
+.badge[data-lv="warn"]{background:linear-gradient(145deg,#f7b267,#e0762a)!important;box-shadow:0 0 0 4px rgba(240,150,75,.22),0 10px 26px -8px rgba(240,150,75,.8)!important}
+.checks span[data-lv="top"]{background:rgba(127,209,240,.22)!important;color:#7FD1F0!important;box-shadow:inset 0 0 0 1.5px rgba(127,209,240,.6)}
+.checks span[data-lv="ok"]{background:rgba(52,199,123,.20)!important;color:#46d68a!important;box-shadow:inset 0 0 0 1.5px rgba(52,199,123,.55)}
+.checks span[data-lv="warn"]{background:rgba(240,150,75,.20)!important;color:#f7b267!important;box-shadow:inset 0 0 0 1.5px rgba(240,150,75,.55)}
+.checks span{transition:background .25s,color .25s}
 </style>
 </head>
 <body>
@@ -1475,7 +1488,9 @@ function updateScore(){
   e.ind.forEach((x,i)=>{ const c=parseFloat(x.cal), done=!isNaN(c)&&c>=0&&c<=100&&(e.documentado||String(x.evidencia||'').trim());
     const el=document.querySelector(`[data-pts="${i}"]`); if(el) el.textContent=isNaN(c)?'—':r1((parseFloat(e.pond[i])||0)/100*c).toFixed(1);
     document.querySelector(`[data-ind="${i}"]`)?.classList.toggle('done',!!done);
-    const ch=$('#sChecks')?.children[i]; if(ch) ch.classList.toggle('on',!!done); });
+    const ch=$('#sChecks')?.children[i]; if(ch) ch.classList.toggle('on',!!done);
+    const lv=(!isNaN(c)&&c>=0&&c<=100)?(c>=95?'top':(c>=85?'ok':'warn')):'';
+    const bd=document.querySelector(`[data-ind="${i}"] .badge`); if(bd) bd.dataset.lv=lv; if(ch) ch.dataset.lv=lv; });
   const {total,filled,clas}=computeTotals(e), css=clsCss(clas), all=filled===4;
   if(all && !e._azDone){ e._azDone=true; window.azurEvent && azurEvent('complete'); } else if(!all) e._azDone=false;
   $('#sNum').textContent=r1(total).toFixed(1); $('#sBig').classList.toggle('partial',!all);
