@@ -1558,7 +1558,7 @@ function mailText(e){
   L.push('');
   IND.forEach((x,i)=>{ const c=parseFloat(e.ind[i].cal), pts=r1((parseFloat(e.pond[i])||0)/100*c).toFixed(1);
     L.push(x.k+' · '+x.t.replace(/^\d\.\s*/,'')+': ponderación '+e.pond[i]+' · cumplimiento '+c+' · '+pts+' pts');
-    L.push('   Acuerdos: '+cut(e.ind[i].acuerdo,260));
+    L.push('   Acuerdos: '+cut(e.ind[i].acuerdo,450));
     if(!e.documentado) L.push('   Evidencia: '+cut(e.ind[i].evidencia,160));
     else if(e.docsMod&&e.docsMod[i]) L.push('   Documentos modificados: '+cut(e.docs[i],260));
   });
