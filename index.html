@@ -1565,8 +1565,7 @@ function mailText(e){
   if(!e.documentado){ L.push(''); L.push('Nota: puesto no documentado en la Matriz de Ponderación; ponderación asignada por el jefe.'); }
   L.push(''); L.push('El formato firmado se enviará por mensajería interna a '+ENVIO_FISICO.lugar+', Atn. '+ENVIO_FISICO.atn+' – '+ENVIO_FISICO.area+'.');
   L.push('');
-  L.push('---------- FILA PARA REGISTRO (EVALUACIONES 26) ----------');
-  L.push('Copia la línea de abajo y pégala en la columna L (APLICACIÓN DE EVALUACIÓN) de la fila de '+e.colaborador+':');
+  L.push('---------- DATOS PARA REGISTRO ----------');
   L.push(regLine(e));
   matBlock(e).forEach(x=>L.push(x));
   return L.join('\n');
@@ -1581,10 +1580,9 @@ function matLine(e){
 }
 function matBlock(e){
   if(!needsMatriz(e)) return [];
-  const L=['','---------- PONDERACIONES Y DOCUMENTOS (MATRIZ DE PONDERACIÓN) ----------'];
+  const L=['','---------- PONDERACIONES Y DOCUMENTOS ----------'];
   L.push(!e.documentado ? 'Puesto no documentado: ponderación y documentos asignados por el jefe.' : 'Puesto documentado con documentos de referencia modificados por el jefe ('+IND.filter((x,i)=>e.docsMod[i]).map(x=>x.k).join(', ')+').');
   L.push(e.unidad+' · '+e.departamento+' · '+e.puesto);
-  L.push('Copia la línea de abajo y pégala en la columna F (Eficacia P) de la fila del puesto en PONDERACIONES:');
   L.push('(Ponderación P, A, E, I · Total · Documentos P, A, E, I)');
   L.push(matLine(e));
   return L;
@@ -1603,6 +1601,8 @@ function regLine(e){
 }
 function waText(e){
   const {total}=computeTotals(e), L=[];
+  L.push('📩 _Envía este mensaje a Capital Humano para registrar tu evaluación._');
+  L.push('');
   L.push('*Evaluación de desempeño* · '+(e.periodo||''));
   L.push('Colaborador: '+e.colaborador);
   L.push('Puesto: '+e.puesto+' · '+e.unidad);
@@ -1610,7 +1610,6 @@ function waText(e){
   L.push('*Calificación: '+r1(total).toFixed(1)+' · '+clasif(total)+'*');
   IND.forEach((x,i)=>{ const c=parseFloat(e.ind[i].cal); L.push(x.k+' '+x.t.replace(/^\d\.\s*/,'').toLowerCase()+': '+c+' → '+r1((parseFloat(e.pond[i])||0)/100*c).toFixed(1)+' de '+e.pond[i]+' pts'); });
   L.push('');
-  L.push('Fila para registro (EVALUACIONES 26, pegar en columna L):');
   L.push(regLine(e));
   matBlock(e).forEach(x=>L.push(x));
   return L.join('\n');
@@ -2458,6 +2457,8 @@ $('#avBtn').onclick=openAvance;
 function goHome(){ if(VIEW==='pick'){ window.scrollTo({top:0,behavior:'smooth'}); return; } try{ commit(); }catch(e){} currentBoss=null; current=null; showView('pick'); setTimeout(()=>$('#bossInput').focus(),60); }
 $('#goHomeLogo').onclick=goHome; $('#goHomeBtn').onclick=goHome;
 { const _sv=showView; showView=function(v){ _sv(v); $('#goHomeBtn').hidden = v==='pick'; }; }
+/* La ruedita del mouse no cambia los números (calificación, puntos): solo desplaza la página */
+document.addEventListener('wheel',ev=>{ const el=document.activeElement; if(el && el.type==='number' && (ev.target===el || el.contains(ev.target))) el.blur(); },{passive:true,capture:true});
 /* ---------- Atrás / Adelante (inicio ↔ equipo ↔ evaluación ↔ envío) ---------- */
 function navTargets(){
   const v=VIEW;
