@@ -994,6 +994,14 @@ body::after{width:460px;height:460px;left:-140px;top:55%;background:rgba(127,209
 .flownav .btn svg{width:16px;height:16px}
 #navFwd{margin-left:auto}
 @media (max-width:640px){.flownav .btn small{display:none}}
+/* evaluaciones ya registradas por Capital Humano: sin abrir */
+#teamList .row-done{cursor:default}
+#teamList .row-done:hover{transform:none!important}
+#teamList .row-done .go.done-lbl{background:transparent!important;border:1px solid rgba(98,214,160,.35)!important;color:#7FE0B3!important;box-shadow:none!important}
+/* ligas alternas de envío (navegador) */
+.alt-links{margin-top:10px;font-size:13px;color:rgba(225,233,246,.7)}
+.alt-links a{color:#7FD1F0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.alt-links a:hover{color:#fff}
 </style>
 </head>
 <body>
@@ -1380,9 +1388,9 @@ function renderTeam(){
   $('#bossName').textContent=currentBoss; $('#bossPuesto').textContent=b?.puesto||'';
   let comp=0, proc=0, sent=0, sum=0;
   team.forEach(c=>{ const s=statusOf(c.id); if(s==='completa'){ comp++; sum+=EVALS[c.id].total||0; } else if(s==='borrador') proc++; if(EVALS[c.id]?.enviadoAt) sent++; });
-  const pend=team.length-comp, pct=team.length?Math.round(comp/team.length*100):0;
-  const regN=team.filter(c=>c.ev).length;
-  $('#teamProg').innerHTML=`<div class="lbl"><span><b>${comp} de ${team.length}</b> evaluaciones completas</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div>`;
+  const regN=team.filter(c=>c.ev).length, doneT=team.filter(c=>c.ev||statusOf(c.id)==='completa').length;
+  const pend=team.length-comp, pct=team.length?Math.round(doneT/team.length*100):0;
+  $('#teamProg').innerHTML=`<div class="lbl"><span><b>${doneT} de ${team.length}</b> evaluaciones completas</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div>`;
   const nx=nextPending(null);
   $('#nextBox').innerHTML = !team.length ? '' : nx
     ? `<div class="next"><span class="av" style="background:rgba(255,255,255,.14);color:#fff">${esc(initials(nx.colaborador))}</span><div><div class="t">${comp?'Siguiente evaluación':'Comienza con'}</div><div class="nm">${esc(nx.colaborador)}</div></div><button class="btn" id="goNext">${statusOf(nx.id)==='borrador'?'Continuar':'Evaluar'} ${IC.arrow}</button></div>`
@@ -1398,12 +1406,13 @@ function renderTeam(){
   const q=norm(teamQuery);
   const shown=team.filter(c=>{ const s=statusOf(c.id), dn=s==='completa'||c.ev; if(teamFilter==='pend'&&dn) return false; if(teamFilter==='comp'&&!dn) return false; return !q || norm(c.colaborador+' '+c.puesto).includes(q); });
   $('#teamList').innerHTML = shown.length ? shown.map(c=>{
-    const s=statusOf(c.id), e=EVALS[c.id], doc = e ? e.documentado : !!lookup(c), avc = s==='completa'?'s-done':(s==='borrador'?'s-proc':'');
+    const s=statusOf(c.id), e=EVALS[c.id], doc = e ? e.documentado : !!lookup(c), avc = (s==='completa'||c.ev)?'s-done':(s==='borrador'?'s-proc':'');
+    if(c.ev) return `<div class="row row-done" data-id="${esc(c.id)}"><span class="av s-done">${esc(initials(c.colaborador))}</span><span style="min-width:0"><div class="nm">${esc(c.colaborador)}</div><div class="sub">${esc(c.puesto)} · ${esc(c.unidad)}</div></span><span class="st"><span class="pill p-reg">✓ Completa</span></span><span class="score"><span class="muted" style="font-weight:500">—</span></span><span class="go done-lbl"><span>Registrada</span></span></div>`;
     const sc = s==='completa' ? `<b class="c-${clsCss(e.clasificacion)}">${r1(e.total).toFixed(1)}</b><span class="c-${clsCss(e.clasificacion)}">${esc(e.clasificacion)}</span>` : '<span class="muted" style="font-weight:500">—</span>';
     const go = s==='completa' ? 'Revisar' : (s==='borrador'?'Continuar':'Evaluar');
     return `<button class="row" data-id="${esc(c.id)}"><span class="av ${avc}">${esc(initials(c.colaborador))}</span><span style="min-width:0"><div class="nm">${esc(c.colaborador)}</div><div class="sub">${esc(c.puesto)} · ${esc(c.unidad)}${doc?'':' &nbsp;<span class="tag">Ponderación manual</span>'}</div></span><span class="st">${c.ev?'<span class="pill p-reg">Recibida por CH</span>':stPill(s,e)}</span><span class="score">${sc}</span><span class="go"><span>${go}</span>${IC.chev}</span></button>`;
   }).join('') : `<div class="empty">${team.length?'No hay colaboradores en este filtro.':'No hay colaboradores asignados a este jefe en la plantilla. Si es un error, contacta a Capital Humano.'}</div>`;
-  $('#teamList').querySelectorAll('.row').forEach(el=>el.onclick=()=>openEval(team.find(c=>c.id===el.dataset.id)));
+  $('#teamList').querySelectorAll('button.row').forEach(el=>el.onclick=()=>openEval(team.find(c=>c.id===el.dataset.id)));
 }
 document.querySelectorAll('#teamFilter button').forEach(b=>b.onclick=()=>{ teamFilter=b.dataset.f; renderTeam(); });
 $('#teamSearch').addEventListener('input',e=>{ teamQuery=e.target.value; renderTeam(); });
@@ -1625,6 +1634,8 @@ function renderSend(){
   const outlook=`https://outlook.office.com/mail/deeplink/compose?to=${q(RH_EMAIL)}&subject=${q(su)}&body=${q(body)}`;
   const gmail=`https://mail.google.com/mail/?view=cm&fs=1&to=${q(RH_EMAIL)}&su=${q(su)}&body=${q(body)}`;
   const wa=`https://wa.me/${RH_WHATSAPP}?text=${q(waText(e))}`;
+  const waApp=`whatsapp://send?phone=${RH_WHATSAPP}&text=${q(waText(e))}`;
+  const mailApp=`mailto:${RH_EMAIL}?subject=${q(su)}&body=${q(body)}`;
   const nx=nextPending(current.id), allDone = e.enviadoAt && e.pdfAt;
   const dest=`<b>${esc(ENVIO_FISICO.lugar)}</b>, con atención a <b>${esc(ENVIO_FISICO.atn)} – ${esc(ENVIO_FISICO.area)}</b>`;
   $('#vSend').innerHTML=`
@@ -1640,10 +1651,10 @@ function renderSend(){
         <div style="flex:1;min-width:0"><h3>Envía la evaluación a Capital Humano</h3>
           <p>Elige cómo enviarla: el mensaje ya va escrito con el resultado. Solo revisa y presiona <b>Enviar</b>.</p>
           <div class="acts">
-            <a class="btn ${e.enviadoAt?'':'primary'}" target="_blank" rel="noopener" href="${esc(outlook)}" data-mail>${IC.mail} Envía por correo a Capital Humano (Outlook)</a>
-            <a class="btn" target="_blank" rel="noopener" href="${esc(gmail)}" data-mail>${IC.mail} Envía por correo a Capital Humano (Gmail)</a>
-            <a class="btn soft" target="_blank" rel="noopener" href="${esc(wa)}" data-mail id="fWa">${IC.wa} Envía por WhatsApp a Capital Humano</a>
+            <a class="btn ${e.enviadoAt?'':'primary'}" href="${esc(mailApp)}" data-mail data-copy="mail">${IC.mail} Envía por correo</a>
+            <a class="btn soft" href="${esc(waApp)}" data-mail data-copy="wa" id="fWa">${IC.wa} Envía por WhatsApp</a>
           </div>
+          <div class="alt-links">¿Usas el correo en el navegador? Ábrelo en: <a target="_blank" rel="noopener" href="${esc(outlook)}" data-mail>Outlook web</a> · <a target="_blank" rel="noopener" href="${esc(gmail)}" data-mail>Gmail</a></div>
           <details class="mailbox"><summary>¿No se abrió tu correo? Copia el mensaje</summary>
             <div class="small" style="margin-top:8px">Para: <b>${esc(RH_EMAIL)}</b><br>Asunto: <b>${esc(su)}</b></div>
             <textarea readonly id="sendBody">${esc(body)}</textarea>
@@ -1672,6 +1683,18 @@ function renderSend(){
   $('#sTeam').onclick=()=>showView('team');
   if(nx) $('#sNext').onclick=()=>openEval(nx);
   $('#fPdf').onclick=dlPdf; $('#fXlsx').onclick=dlXlsx;
+  // Abre la aplicación (correo / WhatsApp). Copia el mensaje en silencio por si la app lo recorta;
+  // si la app no se abre (la página no pierde el foco), muestra el cuadro para copiar el mensaje.
+  $('#vSend').querySelectorAll('[data-copy]').forEach(a=>a.addEventListener('click',()=>{
+    const wa=a.dataset.copy==='wa', t=wa?waText(e):body;
+    try{ navigator.clipboard.writeText(t).catch(()=>{}); }catch(_){}
+    let left=false; const onBlur=()=>{ left=true; }; window.addEventListener('blur',onBlur,{once:true});
+    setTimeout(()=>{ window.removeEventListener('blur',onBlur); if(left||document.hidden) return;
+      const d=$('#vSend details.mailbox'); if(!d) return;
+      if(wa){ $('#sendBody').value=t; d.querySelector('summary').textContent='No se abrió WhatsApp: copia el mensaje y envíalo a Capital Humano'; }
+      else d.querySelector('summary').textContent='No se abrió tu correo: copia el mensaje';
+      d.open=true; d.scrollIntoView({behavior:'smooth',block:'center'}); },1800);
+  }));
   $('#vSend').querySelectorAll('[data-mail]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>markDone('enviadoAt'),400)));
   $('#sendCopy').onclick=()=>{ const t=`Para: ${RH_EMAIL}\nAsunto: ${su}\n\n${body}`; navigator.clipboard?.writeText(t).then(()=>{ toast('Mensaje copiado'); markDone('enviadoAt'); },()=>{ $('#sendBody').select(); toast('Selecciona el texto y cópialo'); }); };
 }
@@ -2462,7 +2485,7 @@ document.addEventListener('wheel',ev=>{ const el=document.activeElement; if(el &
 /* ---------- Atrás / Adelante (inicio ↔ equipo ↔ evaluación ↔ envío) ---------- */
 function navTargets(){
   const v=VIEW;
-  if(v==='team'){ const t=teamOf(currentBoss), cur=current&&t.find(c=>c.id===current.id), nx=cur||nextPending(null)||t[0]||null;
+  if(v==='team'){ const t=teamOf(currentBoss), cur=current&&t.find(c=>c.id===current.id&&!c.ev), nx=cur||nextPending(null)||null;
     return {back:['Inicio',()=>goHome()], fwd: nx?['Evaluar a '+nx.colaborador.split(' ')[0],()=>openEval(nx)]:null}; }
   if(v==='eval') return {back:['Mi equipo',()=>{ commit(); showView('team'); }], fwd:['Finalizar y enviar',()=>$('#bFinish').click()]};
   if(v==='send'){ const nx=current&&nextPending(current.id); return {back:['Evaluación',()=>showView('eval')], fwd: nx?['Siguiente: '+nx.colaborador.split(' ')[0],()=>openEval(nx)]:['Mi equipo',()=>{ commit(); showView('team'); }]}; }
