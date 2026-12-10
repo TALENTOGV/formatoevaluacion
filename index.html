@@ -2379,10 +2379,10 @@ const avNames = (arr,n) => arr.slice(0,n).map(x=>`<b>${esc(x.name)}</b> (${avPct
 let avRaceDone=false, avRcSel='', avRcView='depto', avRcOpen='';
 const AV_CARCOL={g:'#12a150',y:'#e3b512',o:'#ee8a2e',r:'#e5484d'};
 /* Equipos del Circuito Vanguardia: color del auto por marca */
-const RC_TEAMS=[['HONDA','Honda','#9B1C24'],['AUDI','Audi','#EF2B2D'],['KIA','Kia','#0B0D12'],['GEELY','Geely','#5F6671'],['RENAULT','Renault','#D4A017'],['ACURA','Acura','#1F3A7A'],['BMW','BMW','#1E4FD8']];
-const RC_OTHER={'BODY BMW':'#1E4FD8','BODY VANGUARDIA':'#9B1C24','MOTONOVA':'#9B1C24','SERVIOPERA':'#5B2A86','VANRENTA':'#10204A','ARRENDAMIENTO PRODUCTIVO':'#10204A','SIMPLE LEASE':'#10204A','DIRTOP':'#5E2129','CO-WORKING QUERETARO':'#10204A'};
+const RC_TEAMS=[['HONDA','Honda','#9B1C24'],['AUDI','Audi','#EF2B2D'],['KIA','Kia','#0B0D12'],['GEELY','Geely','#5F6671'],['RENAULT','Renault','#D4A017'],['ACURA','Acura','#9B1C24'],['BMW','BMW','#1E4FD8']];
+const RC_OTHER={'BODY BMW':'#1E4FD8','BODY VANGUARDIA':'#9B1C24','MOTONOVA':'#5E2129','SERVIOPERA':'#5B2A86','VANRENTA':'#10204A','ARRENDAMIENTO PRODUCTIVO':'#10204A','SIMPLE LEASE':'#10204A','DIRTOP':'#5B2A86','CO-WORKING QUERETARO':'#10204A'};
 /* leyenda: equipos por marca + demás agencias, en orden de gama */
-const RC_LEGEND=[['Audi','#EF2B2D'],['Honda · Body Vanguardia · Motonova','#9B1C24'],['Dirtop','#5E2129'],['Renault','#D4A017'],['Geely','#5F6671'],['Kia','#0B0D12'],['Serviopera','#5B2A86'],['BMW · Body BMW','#1E4FD8'],['Acura','#1F3A7A'],['Vanrenta · Arrendamiento · Simple Lease · Co-working','#10204A']];
+const RC_LEGEND=[['Audi','#EF2B2D'],['Honda · Acura · Body Vanguardia','#9B1C24'],['Motonova','#5E2129'],['Renault','#D4A017'],['Geely','#5F6671'],['Kia','#0B0D12'],['Serviopera · Dirtop','#5B2A86'],['BMW · Body BMW','#1E4FD8'],['Vanrenta · Arrendamiento · Simple Lease · Co-working','#10204A']];
 /* orden por gama de color (para agrupar los autos en la parrilla) */
 const RC_GAMA=['#EF2B2D','#9B1C24','#5E2129','#D4A017','#5F6671','#0B0D12','#5B2A86','#1E4FD8','#1F3A7A','#10204A'];
 function rcGama(n){ const i=RC_GAMA.indexOf(rcColor(n)); return i<0?99:i; }
