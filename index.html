@@ -1059,6 +1059,66 @@ body::after{width:460px;height:460px;left:-140px;top:55%;background:rgba(127,209
 .sfx-btn:hover{border-color:#7FD1F0}
 .rc-stand{cursor:default}
 @media (max-width:720px){.sfx-btn{bottom:88px;left:12px;width:36px;height:36px;font-size:16px}}
+/* detalle de agencia: evaluados x/y y personas por grupo */
+.av-t7{grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) 90px 190px 24px}
+@media (max-width:980px){.av-t7{grid-template-columns:minmax(0,1fr) 70px 150px 20px}.av-t7>:nth-child(2){display:none}}
+button.av-grp{width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.08);color:inherit;font:inherit;text-align:left;cursor:pointer}
+button.av-grp:hover,button.av-grp.open{background:rgba(127,209,240,.07)}
+.av-frac{font-size:14px;color:rgba(225,233,246,.75)}
+.av-frac b{color:#fff;font-size:16px}
+.av-chev{color:#7FD1F0;text-align:center}
+.ppl{margin:0 0 8px;padding:6px 10px 10px 18px;border-left:2px solid #7FD1F0;background:rgba(6,11,31,.35)}
+.ppl-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.06);font-size:13px}
+.ppl-r:first-child{border-top:0}
+.ppl-n{color:#F4F6FA;font-weight:600}
+.ppl-p{color:rgba(225,233,246,.65);font-size:12px}
+.ppl-st{font:600 11px var(--mono);letter-spacing:.04em;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.ppl-st.ok{background:rgba(98,214,160,.14);color:#7FE0B3}
+.ppl-st.na{background:rgba(247,178,122,.14);color:#F7B27A}
+.ppl-st.pend{background:rgba(255,255,255,.07);color:rgba(225,233,246,.7)}
+@media (max-width:640px){.ppl-r{grid-template-columns:minmax(0,1fr) auto}.ppl-p{display:none}}
+#rcSvg .rc-car[data-ag]{cursor:pointer}
+#rcDet{scroll-margin-top:90px}
+/* datos del colaborador sin cuadro */
+.who-meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13.5px;color:#E9F1FB}
+.who-meta span{display:inline-flex;gap:6px;align-items:baseline}
+.who-meta i{font:600 10.5px var(--mono);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#7FD1F0}
+.info-plain{margin-bottom:16px}
+.eval-fields{display:flex;flex-wrap:wrap;gap:12px}
+.eval-fields .ef{display:flex;flex-direction:column;gap:5px;min-width:200px;flex:1 1 200px;max-width:320px}
+.eval-fields .ef span{font:600 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7FD1F0}
+.eval-fields input{background:rgba(6,11,31,.45);border:1px solid rgba(127,209,240,.3);border-radius:10px;color:#F4F6FA;font:600 14px Manrope,system-ui,sans-serif;padding:9px 12px}
+.eval-fields input:focus{outline:2px solid rgba(127,209,240,.4);border-color:#7FD1F0}
+.info-plain .notice{margin-top:14px}
+/* ficha del colaborador */
+#vEval .evalbar{margin-bottom:14px;flex-wrap:nowrap}
+#vEval .evalbar .pager{margin-left:auto;flex:none;color:rgba(225,233,246,.6);font:600 12px var(--mono);letter-spacing:.06em}
+.who-data{display:grid;grid-template-columns:auto auto auto minmax(230px,1fr) minmax(215px,240px) minmax(165px,185px);gap:0;align-items:stretch;margin:0 0 22px;padding:14px 0;border-top:1px solid rgba(127,209,240,.16);border-bottom:1px solid rgba(127,209,240,.16)}
+.who-data .wd{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:2px 22px;border-left:1px solid rgba(127,209,240,.14);min-width:0}
+.who-data .wd:first-child{padding-left:2px;border-left:0}
+.who-data i{font:600 10px var(--mono);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:#7FD1F0;white-space:nowrap}
+.who-data b{font:600 14.5px/1.3 Manrope,system-ui,sans-serif;color:#F4F6FA}
+.who-data small{font-size:12px;color:rgba(225,233,246,.65);line-height:1.3}
+.who-data input{background:rgba(6,11,31,.45);border:1px solid rgba(127,209,240,.3);border-radius:9px;color:#F4F6FA;font:600 13.5px Manrope,system-ui,sans-serif;padding:7px 10px;width:100%}
+.who-data input:focus{outline:2px solid rgba(127,209,240,.4);border-color:#7FD1F0}
+@media (max-width:1180px){.who-data{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.who-data .wd:nth-child(4){padding-left:2px;border-left:0}.who-data .wd-in{grid-column:span 1}}
+@media (max-width:640px){.who-data{grid-template-columns:1fr 1fr}.who-data .wd{padding:2px 10px}.who-data .wd:nth-child(odd){padding-left:2px;border-left:0}.who-data .wd-jefe{grid-column:span 2;padding-left:2px;border-left:0}}
+/* ponderación: cuadrado debajo de la letra, colores invertidos y fijos */
+#vEval .ind-h{align-items:flex-start;gap:22px}
+#vEval .bcol{display:flex;flex-direction:column;align-items:center;gap:16px;flex:none}
+#vEval .bcol .w{margin:0!important;padding:0!important;min-width:0!important;width:78px;height:78px;border-radius:20px!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px!important;
+  background:linear-gradient(145deg,#ffffff,#d8f1fb)!important;border:0!important;box-shadow:0 0 0 4px rgba(127,209,240,.12),0 10px 26px -8px rgba(46,143,224,.55)!important}
+#vEval .bcol .w b{font:800 30px/1 Manrope,system-ui,sans-serif!important;color:#2E8FE0!important}
+#vEval .bcol .w span{font:700 7px var(--mono)!important;letter-spacing:.04em!important;color:#1C5FA8!important;opacity:.85}
+#vEval .bcol .w input{width:56px!important;font:800 22px Manrope,system-ui,sans-serif!important;color:#2E8FE0!important;background:transparent!important;border:1.5px dashed rgba(46,143,224,.5)!important;padding:2px!important}
+@media (max-width:640px){#vEval .bcol .w{width:64px;height:64px;border-radius:16px!important}#vEval .bcol .w b{font-size:24px!important}#vEval .bcol .w span{font-size:6px!important}}
+/* indicador: letra + ponderación en columna izquierda, contenido pegado a la derecha */
+#vEval .card.ind{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:22px;padding:18px 20px 18px}
+#vEval .card.ind>.ind-h{display:contents}
+#vEval .card.ind .bcol{grid-column:1;grid-row:1 / span 2;align-self:start}
+#vEval .card.ind .ind-h>div:not(.bcol){grid-column:2;grid-row:1}
+#vEval .card.ind>.ind-b{grid-column:2;grid-row:2;padding:14px 0 0!important}
+@media (max-width:640px){#vEval .card.ind{column-gap:14px;padding:16px 14px}#vEval .card.ind .bcol{grid-row:1;flex-direction:row;gap:10px}#vEval .card.ind>.ind-b{grid-column:1 / -1}}
 </style>
 </head>
 <body>
@@ -1499,27 +1559,25 @@ function renderEval(){
     <div class="who"><span class="av lg">${esc(initials(e.colaborador))}</span><div style="min-width:0"><h2>${esc(e.colaborador)}</h2><div class="sub">${esc(e.puesto)} · ${esc(e.unidad)}</div></div></div>
     <div class="pager">${i>=0?`<span>${i+1} de ${t.length}</span>`:''}</div>
   </div>
+  <div class="who-data">
+    <div class="wd"><i>Departamento</i><b>${esc(e.departamento)||'—'}</b></div>
+    <div class="wd"><i>Fecha de ingreso</i><b>${esc(fmtDate(e.fechaIngreso))||'—'}</b></div>
+    <div class="wd"><i>Antigüedad</i><b>${(()=>{ const y=yearfrac(e.fechaIngreso,e.fechaEval); if(y==null) return '—'; const a=Math.floor(y), m=Math.floor((y-a)*12); return `${a} año${a===1?'':'s'} ${m} mes${m===1?'':'es'}`; })()}</b></div>
+    <div class="wd wd-jefe"><i>Jefe inmediato</i><b>${esc(e.jefe)}</b>${e.puestoJefe?`<small>${esc(e.puestoJefe)}</small>`:''}</div>
+    <label class="wd wd-in"><i>Periodo de evaluación</i><input id="fPeriodo" value="${esc(e.periodo)}"></label>
+    <label class="wd wd-in"><i>Fecha de evaluación</i><input type="date" id="fFecha" value="${esc(e.fechaEval)}"></label>
+  </div>
   <div class="eval-grid">
     <div>
-      <div class="card info">
-        <div class="grid">
-          <div class="f wide"><label>Departamento</label><div>${esc(e.departamento)||'—'}</div></div>
-          <div class="f"><label>Fecha de ingreso</label><div>${esc(fmtDate(e.fechaIngreso))||'—'}</div></div>
-          <div class="f"><label>Antigüedad</label><div>${(()=>{ const y=yearfrac(e.fechaIngreso,e.fechaEval); if(y==null) return '—'; const a=Math.floor(y), m=Math.floor((y-a)*12); return `${a} año${a===1?'':'s'} ${m} mes${m===1?'':'es'}`; })()}</div></div>
-          <div class="f wide"><label>Jefe inmediato</label><div>${esc(e.jefe)}</div></div>
-          <div class="f wide"><label>Puesto del jefe</label><input id="fPuestoJefe" value="${esc(e.puestoJefe)}" placeholder="Escribe tu puesto"></div>
-          <div class="f wide"><label>Periodo de evaluación</label><input id="fPeriodo" value="${esc(e.periodo)}"></div>
-          <div class="f wide"><label>Fecha de evaluación</label><input type="date" id="fFecha" value="${esc(e.fechaEval)}"></div>
-        </div>
+      <div class="info-plain">
         ${e.documentado ? '' : `<div class="notice n-warn"><b>Este puesto no tiene ponderación en la matriz.</b> ${cs.length?'En esta unidad el puesto existe en otros departamentos; elige el que corresponde:':'Asigna los puntos de cada indicador (deben sumar 100) e indica la evidencia que usaste.'}${cs.length?`<div class="cands">${cs.map((x,k)=>`<button class="btn soft" data-cand="${k}">${esc(x.d)} · ${x.w.join(' / ')}</button>`).join('')}</div><div class="small" style="margin-top:8px">Si ninguno aplica, asigna los puntos manualmente en cada indicador.</div>`:''}</div>`}
         <div id="pondWarn">${Math.abs(pondSum-100)>0.01?pondWarnHtml(e,pondSum):''}</div>
       </div>
       ${IND.map((x,k)=>`
       <div class="card ind" data-ind="${k}">
         <div class="ind-h">
-          <span class="badge">${x.k}</span>
+          <div class="bcol"><span class="badge">${x.k}</span><div class="w">${e.documentado?`<b>${esc(e.pond[k])}</b><span>ponderación</span>`:`<input type="number" min="0" max="100" data-pond="${k}" value="${esc(e.pond[k])}" aria-label="Ponderación del indicador"><span>ponderación</span>`}</div></div>
           <div style="min-width:0"><h3>${esc(x.t.replace(/^\d\.\s*/,'').replace(/^./,ch=>ch).toLowerCase().replace(/^./,ch=>ch.toUpperCase()))}</h3><p>${esc(x.d)}</p></div>
-          <div class="w">${e.documentado?`<b>${esc(e.pond[k])}</b><span>ponderación</span>`:`<input type="number" min="0" max="100" data-pond="${k}" value="${esc(e.pond[k])}" aria-label="Ponderación del indicador"><span>ponderación</span>`}</div>
         </div>
         <div class="ind-b">
           ${e.documentado ? `<div class="docs${e.docsMod&&e.docsMod[k]?' mod':''}"><div class="dh"><span>${esc(x.ref.replace(':',''))}</span>${e.docsMod&&e.docsMod[k]?'<span class="doc-tag">Modificado</span>':''}<button type="button" class="doc-edit" data-docedit="${k}" title="Modificar documentos de referencia" aria-label="Modificar documentos de referencia">${IC.pencil}</button></div>${e._docEdit&&e._docEdit[k]?`<textarea class="doc-ta" data-docs="${k}" rows="5">${esc(e.docs[k])}</textarea><div class="doc-hint">Los cambios se enviarán a Capital Humano en el correo.</div>`:`<div class="txt">${esc(e.docs[k])||'—'}</div>`}</div>`
@@ -1562,7 +1620,6 @@ function renderEval(){
   v.querySelectorAll('[data-cand]').forEach(el=>el.onclick=()=>{ const x=candidates(e)[+el.dataset.cand]; e.pond=x.w.slice(); e.docs=x.docs.slice(); e.docsOrig=x.docs.slice(); e.docsMod=null; e.ev=x.ev?x.ev.slice():null; e.documentado=true; e.ind.forEach(z=>z.evidencia=''); commit(); renderEval(); toast('Ponderación de '+x.d+' aplicada'); });
   $('#fFecha').addEventListener('change',ev=>{ e.fechaEval=ev.target.value; commit(); });
   $('#fPeriodo').addEventListener('input',ev=>{ e.periodo=ev.target.value; commit(); });
-  $('#fPuestoJefe').addEventListener('input',ev=>{ e.puestoJefe=ev.target.value; commit(); });
   const finish=()=>{ commit(); if(!checkReady()) return; showView('send'); };
   $('#bFinish').onclick=finish; $('#mFinish').onclick=finish;
   $('#bPdf').onclick=()=>{ commit(); if(!checkReady()) return; dlPdf(); };
@@ -2307,7 +2364,7 @@ const AV_LBL = {g:'Al día',y:'Avanzando',o:'Rezago',r:'Crítico'};
 const AV_RNG = {g:'≥90%',y:'70–89%',o:'50–69%',r:'<50%'};
 let avPrev='pick', avQuery='', avAll=false, avDiv='', avTab='jefe', avOpen={};
 const avPct = p => p.toFixed(1).replace('.',',')+'%';
-function avAgg(rows){ const t=rows.length, e=rows.filter(r=>r.ev).length; return {t,e,p:t-e,pct:t?Math.round(e/t*1000)/10:0}; }
+function avAgg(rows){ const R=rows.filter(r=>!r.na), t=R.length, e=R.filter(r=>r.ev).length;   /* los «No aplica» no cuentan en el avance */ return {t,e,p:t-e,pct:t?Math.round(e/t*1000)/10:0}; }
 function avGroup(rows,keyFn){ const f=typeof keyFn==='function'?keyFn:(r=>r[keyFn]||'SIN DATO'); const m=new Map(); rows.forEach(r=>{ const k=f(r); if(!m.has(k)) m.set(k,[]); m.get(k).push(r); }); return [...m.entries()].map(([name,rs])=>({name,rows:rs,...avAgg(rs)})); }
 const avRez = (a,b)=>a.pct-b.pct||b.p-a.p||a.name.localeCompare(b.name,'es');
 function avDays(){ const lim=new Date(AVANCE_META.limite+'T23:59:59'), now=new Date(); return Math.ceil((lim-now)/86400000); }
@@ -2315,11 +2372,11 @@ function avWorkDays(){ const lim=new Date(AVANCE_META.limite+'T12:00:00'); const
 function avFmt(iso){ if(!iso) return '—'; const d=new Date(iso); if(isNaN(d)) return iso; return d.toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'})+', '+d.toLocaleTimeString('es-MX',{hour:'numeric',minute:'2-digit'}); }
 const avBar = (pct,sem) => `<div class="av-track"><i class="s-${sem}" style="width:${Math.max(pct,pct>0?2:0)}%"></i></div>`;
 const avChip = pct => { const s=AV_SEM(pct); return `<span class="av-chip k-${s}">${avPct(pct)}</span>`; };
-const avSec = (n,kicker,title,note) => `<div class="av-sh"><div><div class="av-kick">${n} · ${kicker}</div><h3>${title}</h3></div>${note?`<p>${note}</p>`:''}</div>`;
+const avSec = (n,kicker,title,note) => `<div class="av-sh"><div><div class="av-kick">${n} · ${kicker}</div>${title?`<h3>${title}</h3>`:''}</div>${note?`<p>${note}</p>`:''}</div>`;
 const avNames = (arr,n) => arr.slice(0,n).map(x=>`<b>${esc(x.name)}</b> (${avPct(x.pct)})`).join(', ') + (arr.length>n?` y ${arr.length-n} más`:'');
 
 /* ---------- Circuito Vanguardia: carrera por agencia ---------- */
-let avRaceDone=false, avRcSel='', avRcView='depto';
+let avRaceDone=false, avRcSel='', avRcView='depto', avRcOpen='';
 const AV_CARCOL={g:'#12a150',y:'#e3b512',o:'#ee8a2e',r:'#e5484d'};
 /* Equipos del Circuito Vanguardia: color del auto por marca */
 const RC_TEAMS=[['HONDA','Honda','#9B1C24'],['AUDI','Audi','#EF2B2D'],['KIA','Kia','#0B0D12'],['GEELY','Geely','#5F6671'],['RENAULT','Renault','#D4A017'],['ACURA','Acura','#1F3A7A'],['BMW','BMW','#1E4FD8']];
@@ -2379,14 +2436,16 @@ function avRaceData(ALL){
 }
 function avRace(ALL){
   const L=avRaceData(ALL), started=L.filter(a=>a.e>0).length, fin=L.filter(a=>a.done), med=['🥇','🥈','🥉'];
-  const cars=L.filter(a=>!a.done).map(a=>`<g class="rc-car" data-p="${a.pct}"><title>${esc(a.name)} · ${avPct(a.pct)} (${a.e}/${a.t})</title><g class="rc-body">${RC_CAR(rcColor(a.name))}${a.e>0?`<text x="-6" y="3.2" style="fill:${rcInk(rcColor(a.name))}">${a.pos}</text>`:''}</g><text class="rc-tag">${esc(rcShort(a.name))}</text></g>`).join('');
+  const cars=L.filter(a=>!a.done).map(a=>`<g class="rc-car" data-p="${a.pct}" data-ag="${esc(a.name)}"><title>${esc(a.name)} · ${avPct(a.pct)} (${a.e}/${a.t})</title><g class="rc-body">${RC_CAR(rcColor(a.name))}${a.e>0?`<text x="-6" y="3.2" style="fill:${rcInk(rcColor(a.name))}">${a.pos}</text>`:''}</g><text class="rc-tag">${esc(rcShort(a.name))}</text></g>`).join('');
   const board=L.map(a=>`<button type="button" class="rc-row${a.done?' done':''}${avRcSel===a.name?' sel':''}" data-ag="${esc(a.name)}" title="Ver departamentos de ${esc(a.name)}"><span class="rc-pos">${a.e>0?(a.pos<=3?med[a.pos-1]:a.pos+'°'):'—'}</span><i class="rc-dot" style="background:${rcColor(a.name)};color:${rcInk(rcColor(a.name))}">${a.e>0&&a.pos>3?a.pos:''}</i><span class="rc-nm" title="${esc(a.name)}">${esc(a.name)}</span><span class="rc-v"><b class="c-${a.sem}">${avPct(a.pct)}</b><small>${a.e}/${a.t}</small></span></button>`).join('');
   const selA=L.find(a=>a.name===avRcSel);
   const detail=selA?(()=>{ const dps=avGroup(selA.rows,'departamento').sort(avRez), dv=[...new Set(selA.rows.map(r=>r.div))].join(' · '), jf=avGroup(selA.rows,'jefe').sort((x,y)=>y.p-x.p||x.name.localeCompare(y.name,'es'));
     return `<div class="rc-det" id="rcDet"><div class="rc-dh"><div><div class="av-kick">${esc(dv)}</div><h4>${esc(selA.name)}</h4><span class="muted small">${selA.e} de ${selA.t} evaluados · ${selA.p} pendientes · ${dps.length} departamento${dps.length===1?'':'s'} · ${jf.length} jefatura${jf.length===1?'':'s'}</span></div><span class="rc-dx"><span class="seg rc-vw"><button type="button" data-v="depto" class="${avRcView==='depto'?'on':''}">Departamentos<span>${dps.length}</span></button><button type="button" data-v="jefe" class="${avRcView==='jefe'?'on':''}">Jefaturas<span>${jf.length}</span></button></span>${avChip(selA.pct)}<button type="button" class="btn ghost" id="rcClose">Cerrar ✕</button></span></div>
-      ${avRcView==='jefe'
-        ? `<div class="av-tr av-t6 av-thd"><span>Jefe inmediato</span><span>Departamento(s)</span><span class="n">Total</span><span class="n">Evaluados</span><span class="n">Pendientes</span><span>Avance</span></div>`+jf.map(j=>`<div class="av-tr av-t6"><span class="nm">${esc(j.name)}</span><span class="muted small">${esc([...new Set(j.rows.map(r=>r.departamento))].join(' · '))}</span><span class="n">${j.t}</span><span class="n">${j.e}</span><span class="n"><b>${j.p}</b></span><span class="av-jp">${avBar(j.pct,AV_SEM(j.pct))}${avChip(j.pct)}</span></div>`).join('')
-        : `<div class="av-tr av-t6 av-thd"><span>Departamento</span><span>Jefe(s) inmediato(s)</span><span class="n">Total</span><span class="n">Evaluados</span><span class="n">Pendientes</span><span>Avance</span></div>`+dps.map(d=>`<div class="av-tr av-t6"><span class="nm">${esc(d.name)}</span><span class="muted small">${esc([...new Set(d.rows.map(r=>r.jefe))].join(' · '))}</span><span class="n">${d.t}</span><span class="n">${d.e}</span><span class="n"><b>${d.p}</b></span><span class="av-jp">${avBar(d.pct,AV_SEM(d.pct))}${avChip(d.pct)}</span></div>`).join('')}</div>`; })():'';
+      ${(()=>{ const jef=avRcView==='jefe', G=jef?jf:dps;
+        const st=r=>r.na?'<span class="ppl-st na">✓ No aplica</span>':(r.ev?'<span class="ppl-st ok">✓ Evaluado</span>':'<span class="ppl-st pend">Pendiente</span>');
+        return `<div class="av-tr av-t7 av-thd"><span>${jef?'Jefe inmediato':'Departamento'}</span><span>${jef?'Departamento(s)':'Jefe(s) inmediato(s)'}</span><span class="n">Evaluados</span><span>Avance</span><span></span></div>`+G.map(g=>{ const k=(jef?'j:':'d:')+g.name, op=avRcOpen===k;
+          const ppl=op?`<div class="ppl">${g.rows.slice().sort((a,b)=>(a.ev?1:0)-(b.ev?1:0)||a.colaborador.localeCompare(b.colaborador,'es')).map(r=>`<div class="ppl-r"><span class="ppl-n">${esc(r.colaborador)}</span><span class="ppl-p">${esc(r.puesto)} · ${esc(jef?r.departamento:r.jefe)}</span>${st(r)}</div>`).join('')}</div>`:'';
+          return `<button type="button" class="av-tr av-t7 av-grp${op?' open':''}" data-grp="${esc(k)}" title="Ver personas"><span class="nm">${esc(g.name)}</span><span class="muted small">${esc([...new Set(g.rows.map(r=>jef?r.departamento:r.jefe))].join(' · '))}</span><span class="n av-frac"><b>${g.e}</b>/${g.t}</span><span class="av-jp">${avBar(g.pct,AV_SEM(g.pct))}${avChip(g.pct)}</span><span class="av-chev">${op?'▴':'▾'}</span></button>${ppl}`; }).join(''); })()}</div>`; })():'';
   return `<section class="card rc" id="avRace">
     <div class="rc-head">
       <div><div class="av-kick">Gran Premio de Evaluación · ${esc(AVANCE_META.periodo)}</div><h2>Circuito Vanguardia</h2>
@@ -2522,7 +2581,7 @@ function renderAvance(){
   const HOST=$('#homeAvance'); if(!HOST) return;
   HOST.innerHTML=`
   ${avRace(ALL)}
-  <div class="av-sh av-sh1" id="avAnchor"><div><div class="av-kick">01 · Resumen ejecutivo</div><h3>Lo más importante, en un vistazo</h3><p class="av-corte">Corte: ${esc(avFmt(AVANCE_META.corte))}</p></div><div class="seg av-seg"><button data-d="" class="${avDiv?'':'on'}">Todas</button>${divNames.map(d=>`<button data-d="${esc(d)}" class="${avDiv===d?'on':''}">${esc(d.replace(/^DIVISI[ÓO]N /,''))}</button>`).join('')}</div></div>
+  <div class="av-sh av-sh1" id="avAnchor"><div><div class="av-kick">01 · Resumen ejecutivo</div><p class="av-corte">Corte: ${esc(avFmt(AVANCE_META.corte))}</p></div><div class="seg av-seg"><button data-d="" class="${avDiv?'':'on'}">Todas</button>${divNames.map(d=>`<button data-d="${esc(d)}" class="${avDiv===d?'on':''}">${esc(d.replace(/^DIVISI[ÓO]N /,''))}</button>`).join('')}</div></div>
   <div class="av-kpis">
     <div class="card av-kpi acc"><span>Avance global <em class="av-chip k-${sg}">${AV_LBL[sg]}</em></span><b>${avPct(g.pct)}</b></div>
     <div class="card av-kpi"><span>Evaluados</span><b>${g.e}</b></div>
@@ -2535,7 +2594,7 @@ function renderAvance(){
   </div>
 
 
-  ${avSec('02','Avance por división',divs.length>1?'Las divisiones, de mayor a menor rezago':'División seleccionada')}
+  ${avSec('02','Avance por división','')}
   <div class="av-divs">${divs.map(d=>{ const s=AV_SEM(d.pct); return `<div class="card av-div"><div class="av-dh"><h4>${esc(d.name)}</h4><span class="av-chip k-${s}">${AV_LBL[s]}</span></div><b class="av-dp c-${s}">${avPct(d.pct)}</b>${avBar(d.pct,s)}<div class="muted small" style="margin-top:8px"><b>${d.e}</b> evaluados · <b>${d.p}</b> pendientes · ${d.t} en total</div></div>`; }).join('')}</div>
   <div class="av-legend">${['g','y','o','r'].map(k=>`<span><i class="s-${k}"></i>${AV_LBL[k]} ${AV_RNG[k]}</span>`).join('')}</div>
 
@@ -2543,9 +2602,11 @@ function renderAvance(){
 
   const V=HOST, Q=sel=>V.querySelector(sel);
   avRaceGo(V);
-  V.querySelectorAll('.rc-row').forEach(b=>b.onclick=()=>{ const n=b.dataset.ag; avRcSel = avRcSel===n?'':n; renderAvance(); const d=$('#rcDet'); if(d) d.scrollIntoView({behavior:'smooth',block:'nearest'}); });
-  if(Q('#rcClose')) Q('#rcClose').onclick=()=>{ avRcSel=''; renderAvance(); };
-  V.querySelectorAll('.rc-vw button').forEach(b=>b.onclick=()=>{ avRcView=b.dataset.v; renderAvance(); });
+  V.querySelectorAll('.rc-row').forEach(b=>b.onclick=()=>{ const n=b.dataset.ag; avRcSel = avRcSel===n?'':n; avRcOpen=''; renderAvance(); const d=$('#rcDet'); if(d) d.scrollIntoView({behavior:'smooth',block:'nearest'}); });
+  if(Q('#rcClose')) Q('#rcClose').onclick=()=>{ avRcSel=''; avRcOpen=''; renderAvance(); };
+  V.querySelectorAll('.av-grp').forEach(b=>b.onclick=()=>{ const k=b.dataset.grp; avRcOpen=avRcOpen===k?'':k; const y=b.getBoundingClientRect().top; renderAvance(); const nb=[...document.querySelectorAll('.av-grp')].find(x=>x.dataset.grp===k); if(nb) window.scrollBy(0,nb.getBoundingClientRect().top-y); });
+  V.querySelectorAll('.rc-car[data-ag]').forEach(c=>c.addEventListener('click',()=>{ avRcSel=c.dataset.ag; avRcOpen=''; renderAvance(); setTimeout(()=>{ const d=$('#rcDet'); if(d) d.scrollIntoView({behavior:'smooth',block:'start'}); },60); }));
+  V.querySelectorAll('.rc-vw button').forEach(b=>b.onclick=()=>{ avRcView=b.dataset.v; avRcOpen=''; renderAvance(); });
   V.querySelectorAll('.av-agh').forEach(b=>b.onclick=()=>{ avOpen[b.dataset.k]=!avOpen[b.dataset.k]; renderAvance(); });
   V.querySelectorAll('.av-seg button').forEach(b=>b.onclick=()=>{ avDiv=b.dataset.d; renderAvance(); });
   V.querySelectorAll('.av-tabs button').forEach(b=>b.onclick=()=>{ avTab=b.dataset.t; avQuery=''; avAll=false; renderAvance(); });
