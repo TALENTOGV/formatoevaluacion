@@ -1054,6 +1054,11 @@ body::after{width:460px;height:460px;left:-140px;top:55%;background:rgba(127,209
 #teamList .na-row svg{width:15px;height:15px}
 #teamList .row-click:focus-visible{outline:2px solid #7FD1F0;outline-offset:-2px}
 @media (max-width:720px){#teamList .na-row span{display:none}#teamList .na-row{padding:8px}}
+/* botón de sonido */
+.sfx-btn{position:fixed;left:16px;bottom:16px;z-index:60;width:40px;height:40px;border-radius:50%;border:1px solid rgba(127,209,240,.35);background:rgba(11,19,48,.85);backdrop-filter:blur(8px);font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.sfx-btn:hover{border-color:#7FD1F0}
+.rc-stand{cursor:default}
+@media (max-width:720px){.sfx-btn{bottom:88px;left:12px;width:36px;height:36px;font-size:16px}}
 </style>
 </head>
 <body>
@@ -2361,9 +2366,9 @@ function rcStart(V,run){
   const T=(f,ms)=>avLightT.push(setTimeout(()=>{ if(gan.isConnected) f(); },ms));
   gan.classList.remove('go'); go.textContent=''; gan.parentNode.classList.remove('going');
   const lts=[...gan.querySelectorAll('.rc-lt')];
-  for(let i=0;i<5;i++) T(()=>lts.filter(l=>+l.dataset.i===i).forEach(l=>l.classList.add('on')),300+i*650);
+  for(let i=0;i<5;i++) T(()=>{ lts.filter(l=>+l.dataset.i===i).forEach(l=>l.classList.add('on')); try{ SFX.raceLight(i); }catch(_){} },300+i*650);
   const goAt=300+5*650+700;
-  T(()=>{ lts.forEach(l=>l.classList.remove('on')); gan.classList.add('go'); go.textContent='¡ARRANCAN!'; gan.parentNode.classList.add('going'); run&&run(); },goAt);
+  T(()=>{ lts.forEach(l=>l.classList.remove('on')); gan.classList.add('go'); go.textContent='¡ARRANCAN!'; gan.parentNode.classList.add('going'); try{ SFX.raceGo(); }catch(_){} run&&run(); },goAt);
   T(()=>{ go.textContent=''; gan.parentNode.classList.remove('going'); },goAt+2200);
   T(()=>rcStart(V,null),goAt+3200);   // en bucle
 }
@@ -2630,11 +2635,76 @@ function maybeCelebrate(){
   const cols=['#E5293A','#F5C518','#3BA0F5','#22C55E','#fff','#F472B6','#7FD1F0'];
   let conf=''; for(let i=0;i<90;i++){ conf+=`<i style="left:${(Math.random()*100).toFixed(1)}%;background:${cols[i%cols.length]};animation-delay:${(Math.random()*1.6).toFixed(2)}s;animation-duration:${(2.6+Math.random()*1.8).toFixed(2)}s;transform:rotate(${Math.floor(Math.random()*360)}deg)"></i>`; }
   ov.innerHTML=`<div class="cel-conf">${conf}</div><div class="cel-box"><div class="cel-flag"></div><img src="${AZUR_IMG.celebrando}" alt="" class="cel-az"><h2>¡Felicidades!</h2><p>Llegaste a la meta del <b>Circuito Vanguardia</b></p><small>Todas las evaluaciones de tu equipo ya están registradas en Capital Humano.</small><button type="button" class="btn primary lg" id="celOk">¡Gracias!</button></div>`;
-  document.body.appendChild(ov); requestAnimationFrame(()=>ov.classList.add('on'));
+  document.body.appendChild(ov); requestAnimationFrame(()=>ov.classList.add('on')); try{ SFX.fanfare(); }catch(_){}
   const close=()=>{ ov.classList.remove('on'); setTimeout(()=>ov.remove(),300); };
   ov.querySelector('#celOk').onclick=close; ov.addEventListener('click',ev=>{ if(ev.target===ov) close(); });
   setTimeout(()=>ov.querySelector('#celOk').focus(),50);
 }
+/* ---------- Sonidos (Web Audio, sin archivos) ---------- */
+// Motor de combustión sintetizado: pulsos de cada explosión (V8) filtrados por el escape
+function gvEngineBuffer(ctx, seed){
+  const sr=ctx.sampleRate, dur=2.7, N=Math.floor(sr*dur), b=ctx.createBuffer(1,N,sr), d=b.getChannelData(0);
+  let rs=seed||7; const rnd=()=>{ rs=(rs*16807)%2147483647; return rs/2147483647; };
+  // curva de rpm: ralentí, acelerón con 3 cambios
+  const K=[[0,1100],[.25,1300],[.75,6800],[.82,4600],[1.25,7600],[1.31,5400],[1.80,8200],[1.86,6000],[2.45,8600],[2.7,8000]];
+  const rpm=t=>{ for(let i=1;i<K.length;i++) if(t<=K[i][0]){ const [t0,r0]=K[i-1],[t1,r1]=K[i], u=(t-t0)/(t1-t0); return r0+(r1-r0)*(u*u*(3-2*u)); } return K[K.length-1][1]; };
+  const load=t=>{ for(const [a] of [[.75],[1.25],[1.80],[2.45]]) if(t>a && t<a+.07) return .35; return t<.25?.45:1; };
+  const tau=Math.floor(sr*.0035); let next=0, k=0;
+  while(next<N){
+    const t=next/sr, r=rpm(t), L=load(t), per=sr/(r/60*4);   // V8: 4 explosiones por vuelta
+    const a=(.55+.45*rnd())*L, f0=70+r/60*1.1;
+    for(let n=0;n<tau*4 && next+n<N;n++){ const e=Math.exp(-n/tau); d[next+n]+=a*e*(.75*Math.sin(2*Math.PI*f0*n/sr)+.55*(rnd()*2-1)); }
+    next+=Math.max(8,Math.round(per*((k++%2)?1.12:.88)*(1+.03*(rnd()-.5))));   // cigüeñal cruzado: explosiones desiguales
+  }
+  // resonancias del escape (filtros simples en el buffer)
+  const reson=(f,q,g)=>{ const w=2*Math.PI*f/sr, al=Math.sin(w)/(2*q), b0=al, a0=1+al, a1=-2*Math.cos(w), a2=1-al; let x1=0,x2=0,y1=0,y2=0; const out=new Float32Array(N); for(let i=0;i<N;i++){ const x=d[i], y=(b0*x-b0*x2-a1*y1-a2*y2)/a0; x2=x1;x1=x;y2=y1;y1=y; out[i]=y*g; } return out; };
+  const r1=reson(110,1.4,1.0), r2=reson(320,2.0,.7), r3=reson(900,2.5,.45), r4=reson(2200,3,.25);
+  let mx=0, px=0, py=0; for(let i=0;i<N;i++){ const x=d[i]*.25+r1[i]+r2[i]+r3[i]+r4[i]; const y=x-px+.995*py; px=x; py=y; const v=Math.tanh(1.8*y); d[i]=v; mx=Math.max(mx,Math.abs(v)); }
+  for(let i=0;i<N;i++) d[i]/=mx||1;
+  return b;
+}
+
+const SFX=(()=>{
+  let ctx=null, master=null, on=true, raceDone=false, raceN=0, crowd=null;
+  try{ on=localStorage.getItem('gv_sfx')!=='0'; }catch(_){}
+  const ok=()=>{ if(!on) return false; if(!ctx){ try{ const C=window.AudioContext||window.webkitAudioContext; if(!C) return false; ctx=new C(); master=ctx.createGain(); master.gain.value=.9; master.connect(ctx.destination); }catch(_){ return false; } } if(ctx.state==='suspended') ctx.resume().catch(()=>{}); return ctx.state!=='closed'; };
+  const unlock=()=>{ if(on) ok(); };
+  ['pointerdown','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,unlock,{passive:true}));
+  const tone=(f,t0,d,type='sine',v=.08,dest)=>{ const o=ctx.createOscillator(), g=ctx.createGain(); o.type=type; o.frequency.setValueAtTime(f,t0); g.gain.setValueAtTime(0,t0); g.gain.linearRampToValueAtTime(v,t0+.012); g.gain.exponentialRampToValueAtTime(.0001,t0+d); o.connect(g); g.connect(dest||master); o.start(t0); o.stop(t0+d+.05); };
+  let noiseBuf=null; const noise=()=>{ if(noiseBuf) return noiseBuf; const n=ctx.sampleRate*2, b=ctx.createBuffer(1,n,ctx.sampleRate), d=b.getChannelData(0); let l=0; for(let i=0;i<n;i++){ l=(l+.02*(Math.random()*2-1))/1.02; d[i]=l*3.5; } return noiseBuf=b; };
+  const circVisible=()=>{ const el=document.getElementById('rcSvg'); if(!el||!el.isConnected) return false; const r=el.getBoundingClientRect(); const vh=innerHeight||800; const vis=Math.min(r.bottom,vh)-Math.max(r.top,0); return VIEW==='pick' && !document.hidden && vis>r.height*.45; };
+  const ready=()=>on && ctx && ctx.state==='running';
+  let armed=false;
+  return {
+    get on(){ return on; },
+    toggle(){ on=!on; try{ localStorage.setItem('gv_sfx',on?'1':'0'); }catch(_){} if(on){ ok(); this.tick(); } else { this.crowdOff(); } return on; },
+    tick(){ if(!ok()||!ready()) return; tone(1900,ctx.currentTime,.035,'sine',.035); },
+    /* semáforo: suena 3 arrancadas, con la pista a la vista */
+    raceLight(i){ if(raceDone) return; if(i===0) armed = ok() && ready() && circVisible(); if(!armed) return; tone(660,ctx.currentTime,.22,'square',.05); },
+    raceGo(){ if(raceDone||!armed) return; if(!ok()||!ready()) return; raceN++; if(raceN>=3) raceDone=true; armed=false; const t=ctx.currentTime; tone(1320,t,.6,'square',.06);
+      // tres autos con motor de combustión (V8) que aceleran con cambios y pasan de izquierda a derecha
+      const car=(t0,pan0,pan1,vol,seed)=>{ const src=ctx.createBufferSource(); src.buffer=gvEngineBuffer(ctx,seed);
+        src.playbackRate.setValueAtTime(1,t0); src.playbackRate.linearRampToValueAtTime(1.04,t0+2.0); src.playbackRate.linearRampToValueAtTime(.86,t0+2.5);
+        const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.setValueAtTime(2500,t0); lp.frequency.linearRampToValueAtTime(5000,t0+2.0); lp.frequency.linearRampToValueAtTime(1800,t0+2.6);
+        const g=ctx.createGain(); g.gain.setValueAtTime(.0001,t0); g.gain.exponentialRampToValueAtTime(vol*.6,t0+.08); g.gain.linearRampToValueAtTime(vol,t0+2.0); g.gain.exponentialRampToValueAtTime(.0001,t0+2.7);
+        const p=ctx.createStereoPanner?ctx.createStereoPanner():null; if(p){ p.pan.setValueAtTime(pan0,t0); p.pan.linearRampToValueAtTime(pan1,t0+2.6); }
+        src.connect(lp); lp.connect(g); g.connect(p||master); if(p) p.connect(master); src.start(t0); };
+      car(t+.05,-.6,.9,.22,11); car(t+.25,-.8,.7,.16,29); car(t+.45,-.7,.95,.13,53); },
+    /* multitud sutil al pasar el mouse por las tribunas */
+    crowdOn(){ if(!ok()||!ready()) return; const t=ctx.currentTime; if(!crowd){ const src=ctx.createBufferSource(); src.buffer=noise(); src.loop=true; const bp=ctx.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=700; bp.Q.value=.6; const g=ctx.createGain(); g.gain.value=0; const lfo=ctx.createOscillator(), lg=ctx.createGain(); lfo.frequency.value=.35; lg.gain.value=.012; lfo.connect(lg); lg.connect(g.gain); src.connect(bp); bp.connect(g); g.connect(master); src.start(); lfo.start(); crowd={src,g,lfo}; }
+      crowd.g.gain.cancelScheduledValues(t); crowd.g.gain.setValueAtTime(crowd.g.gain.value,t); crowd.g.gain.linearRampToValueAtTime(.045,t+.6); },
+    crowdOff(){ if(!crowd||!ctx) return; const t=ctx.currentTime, c=crowd; crowd=null; c.g.gain.cancelScheduledValues(t); c.g.gain.setValueAtTime(c.g.gain.value,t); c.g.gain.linearRampToValueAtTime(0,t+.8); setTimeout(()=>{ try{ c.src.stop(); c.lfo.stop(); }catch(_){} },900); },
+    fanfare(){ if(!ok()) return; const go=()=>{ const t=ctx.currentTime+.05; [[523,0,.16],[659,.16,.16],[784,.32,.16],[1047,.48,.5]].forEach(([f,d,l])=>{ tone(f,t+d,l+.1,'triangle',.09); tone(f*2,t+d,l,'sine',.02); }); [523,659,784,1047].forEach(f=>tone(f,t+1.05,1.2,'triangle',.05)); }; ctx.state==='running'?go():ctx.resume().then(go).catch(()=>{}); }
+  };
+})();
+// botón de sonido
+{ const b=document.createElement('button'); b.type='button'; b.id='sfxBtn'; b.className='sfx-btn'; const paint=()=>{ b.textContent=SFX.on?'🔊':'🔇'; b.title=SFX.on?'Silenciar sonidos':'Activar sonidos'; b.setAttribute('aria-label',b.title); }; paint(); b.onclick=ev=>{ ev.stopPropagation(); SFX.toggle(); paint(); }; document.body.appendChild(b); }
+// clics suaves
+document.addEventListener('click',ev=>{ if(ev.target.closest('#sfxBtn')) return; if(ev.target.closest('.btn,.na-row,.row-click,.na-op,.seg button,.rc-row,.doc-edit')) SFX.tick(); },true);
+document.addEventListener('change',ev=>{ if(ev.target.matches&&ev.target.matches('[data-cal],[data-pond]')) SFX.tick(); },true);
+// multitud en las tribunas
+document.addEventListener('mouseover',ev=>{ const s=ev.target.closest&&ev.target.closest('.rc-stand'); if(s && !(ev.relatedTarget&&s.contains(ev.relatedTarget))) SFX.crowdOn(); });
+document.addEventListener('mouseout',ev=>{ const s=ev.target.closest&&ev.target.closest('.rc-stand'); if(s && !(ev.relatedTarget&&s.contains(ev.relatedTarget))) SFX.crowdOff(); });
 /* ---------- Atrás / Adelante (inicio ↔ equipo ↔ evaluación ↔ envío) ---------- */
 function navTargets(){
   const v=VIEW;
