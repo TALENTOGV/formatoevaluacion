@@ -1758,7 +1758,10 @@ function renderSend(){
   $('#vSend').querySelectorAll('[data-mail]').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>markDone('enviadoAt'),400)));
   $('#sendCopy').onclick=()=>{ const t=`Para: ${RH_EMAIL}\nAsunto: ${su}\n\n${body}`; navigator.clipboard?.writeText(t).then(()=>{ toast('Mensaje copiado'); markDone('enviadoAt'); },()=>{ $('#sendBody').select(); toast('Selecciona el texto y cópialo'); }); };
 }
-window.addEventListener('beforeunload',ev=>{ if(Object.values(EVALS).some(x=>x.estatus!=='pendiente' && !x.enviadoAt)){ ev.preventDefault(); ev.returnValue=''; } });
+// Al abrir el correo o WhatsApp (enlaces mailto: / whatsapp:) el navegador no debe mostrar el aviso de «salir de la página»
+let appLinkAt=0;
+document.addEventListener('click',ev=>{ const l=ev.target.closest&&ev.target.closest('a'); if(!l) return; const h=l.getAttribute('href')||''; if(/^(mailto:|whatsapp:)/i.test(h) || l.dataset.na==='mail' || l.dataset.na==='wa') appLinkAt=Date.now(); },true);
+window.addEventListener('beforeunload',ev=>{ if(Date.now()-appLinkAt<5000) return; if(Object.values(EVALS).some(x=>x.estatus!=='pendiente' && !x.enviadoAt)){ ev.preventDefault(); ev.returnValue=''; } });
 
 /* ---------- Descargas ---------- */
 const fileSafe = s => norm(s).replace(/[^A-Z0-9]+/g,'_').replace(/^_|_$/g,'').slice(0,60);
