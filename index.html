@@ -1137,6 +1137,34 @@ button.av-grp:hover,button.av-grp.open{background:rgba(127,209,240,.07)}
 /* fecha límite en texto */
 .dl-inl{color:#F7B27A}.dl-inl b{color:#FFD2A8;font-weight:700}
 .rc-dl{display:block;margin-top:6px;font-size:11px;color:rgba(255,210,168,.8);text-align:right}.rc-glob .rc-dl{display:block;margin-top:6px;font-size:11px;line-height:1.3}.rc-dl .dlv{color:#FFD2A8;font-weight:700}
+/* personaje de preguntas más pequeño */
+.az-pod{width:96px!important;height:96px!important}.az-bubble{bottom:104px}.az-panel{bottom:106px}
+@media (max-width:640px){.az-pod{width:72px!important;height:72px!important}.az-bubble{bottom:80px}}
+/* pasos sencillos */
+.how.how-s{display:flex!important;justify-content:center;flex-wrap:wrap;gap:10px;max-width:none}
+.how.how-s .it{display:flex!important;align-items:center;gap:9px;padding:9px 16px 9px 10px;border-radius:99px}
+.how.how-s .n{margin:0!important;grid-row:auto}
+.how.how-s b{font-size:13.5px;white-space:nowrap}
+/* resumen y divisiones en una sola sección */
+.av-divs.av-divs-m{margin-top:14px}
+/* más aire entre bloques */
+.home{margin-top:40px}
+.home h1{margin-bottom:28px}
+#bossCount{margin-top:14px}
+.how.how-s{margin-top:34px!important;gap:14px}
+#homeAvance{margin-top:72px}
+.card.rc{padding:34px 34px 26px}
+.rc-stats{margin-top:22px;gap:14px}
+.rc-circ{margin-top:30px}
+.rc-board{margin-top:28px}
+.rc-row{padding-top:10px;padding-bottom:10px}
+.rc-foot{margin-top:18px}
+.av-sh{margin:64px 0 22px;padding-top:34px}
+.av-kpis{gap:18px}
+.av-divs.av-divs-m{margin-top:22px;gap:18px}
+.av-legend{margin-top:22px;margin-bottom:40px}
+.av-kpi{padding:20px 22px}.av-div{padding:22px}
+@media (max-width:640px){.card.rc{padding:22px 16px}#homeAvance{margin-top:48px}.av-sh{margin-top:44px}}
 </style>
 </head>
 <body>
@@ -1179,11 +1207,11 @@ button.av-grp:hover,button.av-grp.open{background:rgba(127,209,240,.07)}
     </div>
     <p class="meta" id="bossCount"></p>
   </div>
-  <div class="how">
-    <div class="it"><div class="n">1</div><b>Identifícate</b><span>Busca tu nombre y verás a los colaboradores que te reportan.</span></div>
-    <div class="it"><div class="n">2</div><b>Elige a un colaborador</b><span>Tu lista muestra quién está pendiente y quién ya terminaste.</span></div>
-    <div class="it"><div class="n">3</div><b>Captura 4 indicadores</b><span>Cumplimiento del 1 al 100. El resultado se calcula solo.</span></div>
-    <div class="it"><div class="n">4</div><b>Envía y firma</b><span>Correo o WhatsApp a Capital Humano y formato firmado por mensajería interna.</span></div>
+  <div class="how how-s">
+    <div class="it"><div class="n">1</div><b>Identifícate</b></div>
+    <div class="it"><div class="n">2</div><b>Elige a un colaborador</b></div>
+    <div class="it"><div class="n">3</div><b>Evalúa sus 4 indicadores</b></div>
+    <div class="it"><div class="n">4</div><b>Envía y firma</b></div>
   </div>
 <div id="homeAvance"></div>
 </section>
@@ -2412,14 +2440,13 @@ const RC_CAR = c => `<path d="M-15 -6.5 Q-15 -8 -13 -8 H9 Q15 -8 16 -3 V3 Q15 8 
 function rcRand(seed){ let x=seed; return ()=>{ x=(x*16807)%2147483647; return x/2147483647; }; }
 function rcDecor(){
   const R=rcRand(7), crowd=['#e5484d','#f2d64b','#7ed2f2','#fff','#12a150','#ee8a2e','#c9cfda'];
-  const stand=(x0,w,title)=>{ let g=`<g class="rc-stand"><rect x="${x0}" y="560" width="${w}" height="16" rx="3" class="rc-roof"/><text x="${x0+w/2}" y="571.5" class="rc-roof-t">${title}</text>`;
-    for(let r=0;r<4;r++){ const y=582+r*13; g+=`<rect x="${x0+r*4}" y="${y}" width="${w-r*8}" height="11" fill="${r%2?'#2a3350':'#323c5c'}"/>`; for(let x=x0+6+r*4;x<x0+w-6-r*4;x+=7) g+=`<circle cx="${x}" cy="${y+5.5}" r="2.3" fill="${crowd[Math.floor(R()*crowd.length)]}" opacity="${.65+R()*.35}"/>`; }
+  const stand=(x0,w,title)=>{ let g=`<g class="rc-stand"><rect x="${x0}" y="475" width="${w}" height="16" rx="3" class="rc-roof"/><text x="${x0+w/2}" y="486.5" class="rc-roof-t">${title}</text>`;
+    for(let r=0;r<4;r++){ const y=497+r*13; g+=`<rect x="${x0+r*4}" y="${y}" width="${w-r*8}" height="11" fill="${r%2?'#2a3350':'#323c5c'}"/>`; for(let x=x0+6+r*4;x<x0+w-6-r*4;x+=7) g+=`<circle cx="${x}" cy="${y+5.5}" r="2.3" fill="${crowd[Math.floor(R()*crowd.length)]}" opacity="${.65+R()*.35}"/>`; }
     return g+`</g>`; };
   const tires=(x,y)=>{ let g='<g class="rc-tires">'; for(let r=0;r<2;r++) for(let c=0;c<4;c++) g+=`<circle cx="${x+c*11+(r?5.5:0)}" cy="${y+r*10}" r="5.2" fill="#141b2b" stroke="${(r+c)%2?'#e5484d':'#f4f6fa'}" stroke-width="2.2"/>`; return g+'</g>'; };
   const boards=['GRUPO VANGUARDIA','CAPITAL HUMANO','EVALUACIÓN DESEMPEÑO','JUL – DIC 2026','GRUPO VANGUARDIA','CAPITAL HUMANO'];
   const bx=[140,264,388,630,754,878];
   return `<g class="rc-deco">
-    ${bx.map((x,i)=>`<rect x="${x-4}" y="446" width="118" height="15" rx="2" class="rc-board-ad ${i%2?'b2':''}"/><text x="${x+55}" y="456.5" class="rc-ad-t">${boards[i]}</text>`).join('')}
     ${stand(120,330,'TRIBUNA PRINCIPAL')}${stand(560,330,'TRIBUNA CAPITAL HUMANO')}
     ${tires(990,10)}${tires(-40,10)}${tires(-40,486)}${tires(990,486)}
     <line x1="728" y1="372" x2="728" y2="420" class="rc-drs-l"/><rect x="736" y="366" width="118" height="4" rx="2" class="rc-drs"/><text x="795" y="358" class="rc-drs-t">ZONA DRS</text>
@@ -2471,7 +2498,7 @@ function avRace(ALL){
       <div class="rc-side">${(()=>{ const G=avAgg(ALL), sg=AV_SEM(G.pct); return `<div class="rc-glob"><span class="rc-gl">Cumplimiento global</span><b class="c-${sg}">${avPct(G.pct)}</b><div class="rc-gbar">${avBar(G.pct,sg)}</div><small class="rc-dl">Fecha límite: <span class="dlv">${esc(dlInfo().label)}</span>${dlInfo().txt?' · '+dlInfo().txt:''}</small></div>`; })()}</div>
     </div>
     <div class="rc-circ">
-      <svg viewBox="-120 -105 1240 750" id="rcSvg" role="img" aria-label="Circuito Vanguardia con el avance de cada agencia">
+      <svg viewBox="-120 -105 1240 665" id="rcSvg" role="img" aria-label="Circuito Vanguardia con el avance de cada agencia">
         <defs><pattern id="rcChk" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#fff"/><rect width="4" height="4" fill="#141b2b"/><rect x="4" y="4" width="4" height="4" fill="#141b2b"/></pattern></defs>
         <path d="${RC_PATH}" class="rc-grass"/>
         <path d="${RC_PATH}" class="rc-kerbw"/>
@@ -2489,7 +2516,7 @@ function avRace(ALL){
         <g id="rcSmoke"></g><g id="rcCars">${cars}</g>
         <text x="836" y="122" class="rc-lbl rc-lbl-m" style="text-anchor:end">SALIDA / META</text>
       </svg>
-      <div class="rc-legend"><b class="rc-lg-t">Equipos</b>${RC_LEGEND.map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}<span>El número en el auto es su posición · pasa el cursor para ver el detalle</span></div>
+      
     </div>
     <div class="rc-board"><div class="rc-bh">Posiciones <span>· da clic en una agencia para ver sus departamentos</span></div><div class="rc-rows">${board}</div>${detail}</div>
     <p class="rc-foot">Posiciones por % de avance; en empate, gana la agencia con más evaluaciones registradas. Las agencias que llegan al 100% salen de la pista y pasan a la meta. Corte: ${esc(avFmt(AVANCE_META.corte))}.</p>
@@ -2598,21 +2625,16 @@ function renderAvance(){
   const HOST=$('#homeAvance'); if(!HOST) return;
   HOST.innerHTML=`
   ${avRace(ALL)}
-  <div class="av-sh av-sh1" id="avAnchor"><div><div class="av-kick">01 · Resumen ejecutivo</div><p class="av-corte">Corte: ${esc(avFmt(AVANCE_META.corte))}</p></div><div class="seg av-seg"><button data-d="" class="${avDiv?'':'on'}">Todas</button>${divNames.map(d=>`<button data-d="${esc(d)}" class="${avDiv===d?'on':''}">${esc(d.replace(/^DIVISI[ÓO]N /,''))}</button>`).join('')}</div></div>
+  <div class="av-sh av-sh1" id="avAnchor"><div><div class="av-kick">Resumen ejecutivo</div><p class="av-corte">Corte: ${esc(avFmt(AVANCE_META.corte))}</p></div><div class="seg av-seg"><button data-d="" class="${avDiv?'':'on'}">Todas</button>${divNames.map(d=>`<button data-d="${esc(d)}" class="${avDiv===d?'on':''}">${esc(d.replace(/^DIVISI[ÓO]N /,''))}</button>`).join('')}</div></div>
   <div class="av-kpis">
     <div class="card av-kpi acc"><span>Avance global <em class="av-chip k-${sg}">${AV_LBL[sg]}</em></span><b>${avPct(g.pct)}</b></div>
     <div class="card av-kpi"><span>Evaluados</span><b>${g.e}</b></div>
     <div class="card av-kpi"><span>Pendientes</span><b>${g.p}</b></div>
     <div class="card av-kpi"><span>${vencida?'Días de retraso':'Días para el límite'}</span><b class="${vencida?'c-r':''}">${Math.abs(days)}</b><small>${vencida?'límite '+esc(AVANCE_META.limiteLabel):wd+' días hábiles'}</small></div>
-    <div class="card av-kpi"><span>Agencias críticas (&lt;50%)</span><b>${agCrit.length} / ${ags.length}</b></div>
-    <div class="card av-kpi"><span>Departamentos sin iniciar</span><b>${depZ.length} / ${deps.length}</b></div>
-    <div class="card av-kpi"><span>Jefaturas sin iniciar</span><b>${jz.length} / ${jefes.length}</b></div>
-    <div class="card av-kpi"><span>Total en la selección</span><b>${g.t}</b></div>
   </div>
 
 
-  ${avSec('02','Avance por división','')}
-  <div class="av-divs">${divs.map(d=>{ const s=AV_SEM(d.pct); return `<div class="card av-div"><div class="av-dh"><h4>${esc(d.name)}</h4><span class="av-chip k-${s}">${AV_LBL[s]}</span></div><b class="av-dp c-${s}">${avPct(d.pct)}</b>${avBar(d.pct,s)}<div class="muted small" style="margin-top:8px"><b>${d.e}</b> evaluados · <b>${d.p}</b> pendientes · ${d.t} en total</div></div>`; }).join('')}</div>
+  <div class="av-divs av-divs-m">${divs.map(d=>{ const s=AV_SEM(d.pct); return `<div class="card av-div"><div class="av-dh"><h4>${esc(d.name)}</h4><span class="av-chip k-${s}">${AV_LBL[s]}</span></div><b class="av-dp c-${s}">${avPct(d.pct)}</b>${avBar(d.pct,s)}<div class="muted small" style="margin-top:8px"><b>${d.e}</b> evaluados · <b>${d.p}</b> pendientes · ${d.t} en total</div></div>`; }).join('')}</div>
   <div class="av-legend">${['g','y','o','r'].map(k=>`<span><i class="s-${k}"></i>${AV_LBL[k]} ${AV_RNG[k]}</span>`).join('')}</div>
 
 `;
