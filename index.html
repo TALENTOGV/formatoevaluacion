@@ -1165,6 +1165,54 @@ button.av-grp:hover,button.av-grp.open{background:rgba(127,209,240,.07)}
 .av-legend{margin-top:22px;margin-bottom:40px}
 .av-kpi{padding:20px 22px}.av-div{padding:22px}
 @media (max-width:640px){.card.rc{padding:22px 16px}#homeAvance{margin-top:48px}.av-sh{margin-top:44px}}
+/* ===== Sistema visual unificado: ficha de resultado + 4 indicadores PAEI ===== */
+#vEval{--sv-surf:linear-gradient(180deg,rgba(28,46,96,.58),rgba(14,24,60,.62));--sv-bd:rgba(127,209,240,.18);--sv-rad:16px;--sv-sh:0 18px 40px -24px rgba(0,0,0,.75);
+  --lv-top:#7FD1F0;--lv-ok:#46D68A;--lv-warn:#F3A15C;--lv-none:rgba(127,209,240,.45)}
+/* misma superficie, borde, radio y sombra */
+#vEval .card.ind,#vEval .res-card{background:var(--sv-surf)!important;border:1px solid var(--sv-bd)!important;border-radius:var(--sv-rad)!important;box-shadow:var(--sv-sh)!important;position:relative;overflow:hidden}
+#vEval .res-card{border-color:rgba(127,209,240,.34)!important;padding:24px 22px 22px}
+/* hilo conductor: franja superior. Resultado = cian Vanguardia; cada indicador = color de su nivel */
+#vEval .card.ind::before,#vEval .res-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--lv-none);opacity:.55;transition:background .25s,opacity .25s}
+#vEval .res-card::before{background:linear-gradient(90deg,#7FD1F0,#2E8FE0);opacity:1}
+#vEval .card.ind:has(.badge[data-lv="top"])::before{background:var(--lv-top);opacity:1}
+#vEval .card.ind:has(.badge[data-lv="ok"])::before{background:var(--lv-ok);opacity:1}
+#vEval .card.ind:has(.badge[data-lv="warn"])::before{background:var(--lv-warn);opacity:1}
+/* letra del indicador y chips del resumen: la misma ficha en dos tamaños */
+#vEval .badge,#vEval .checks span{background:rgba(127,209,240,.08)!important;color:rgba(244,246,250,.78)!important;box-shadow:inset 0 0 0 2px rgba(127,209,240,.28)!important;font-family:Manrope,system-ui,sans-serif;font-weight:800;transition:background .25s,color .25s,box-shadow .25s}
+#vEval .badge{border-radius:18px}
+#vEval .checks span{border-radius:12px;height:48px;font-size:20px}
+#vEval .badge[data-lv="top"],#vEval .checks span[data-lv="top"]{background:rgba(127,209,240,.18)!important;color:var(--lv-top)!important;box-shadow:inset 0 0 0 2px rgba(127,209,240,.65)!important}
+#vEval .badge[data-lv="ok"],#vEval .checks span[data-lv="ok"]{background:rgba(70,214,138,.16)!important;color:var(--lv-ok)!important;box-shadow:inset 0 0 0 2px rgba(70,214,138,.6)!important}
+#vEval .badge[data-lv="warn"],#vEval .checks span[data-lv="warn"]{background:rgba(243,161,92,.16)!important;color:var(--lv-warn)!important;box-shadow:inset 0 0 0 2px rgba(243,161,92,.6)!important}
+#vEval .ind.done .badge::after{box-shadow:0 0 0 3px #13204a}
+/* ponderación: mismo radio y sombra que la letra */
+#vEval .card.ind .w{border-radius:18px!important;box-shadow:0 8px 18px -12px rgba(0,0,0,.6)!important}
+/* cumplimiento: mismo panel que documentos y acuerdos (sin dorado) */
+#vEval .scorebox{background:rgba(6,11,31,.30)!important;border:1px solid rgba(255,255,255,.10)!important;border-left:3px solid #7FD1F0!important;border-radius:12px!important;box-shadow:none!important}
+#vEval .scorebox label{font-family:var(--mono)!important;font-size:11px!important;font-weight:500!important;letter-spacing:.14em!important;text-transform:uppercase;color:#7FD1F0!important}
+#vEval .scorebox .hint,#vEval .scorebox .of{color:rgba(244,246,250,.55)!important}
+#vEval .scorebox input{background:rgba(6,11,31,.45)!important;border:2px solid rgba(127,209,240,.55)!important;color:#fff!important;border-radius:12px}
+#vEval .scorebox input:focus{outline:3px solid rgba(127,209,240,.25);outline-offset:0;border-color:#7FD1F0!important}
+#vEval .scorebox input.bad{background:var(--redbg)!important;border-color:var(--red)!important}
+#vEval .scorebox .eq{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,246,250,.6)!important}
+#vEval .scorebox .eq b{font-family:Manrope,system-ui,sans-serif;font-size:22px;letter-spacing:-.01em;color:#fff!important;margin-left:8px}
+/* jerarquía tipográfica compartida */
+#vEval .res-card .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#7FD1F0}
+#vEval .checks{gap:8px;margin-top:20px}
+#vEval .checks-lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,246,250,.5);margin-top:10px}
+#vEval .res-card .msg{color:rgba(244,246,250,.78)}
+#vEval .res-card .actions{margin-top:20px;padding-top:18px;border-top:1px solid rgba(127,209,240,.14)}
+#vEval .side .tip{padding:0 4px}
+#vEval .res-card .scale{display:none}
+@media (min-width:1181px){.who-data{grid-template-columns:auto auto auto minmax(215px,250px) minmax(165px,190px);justify-content:space-between}}
+@media (max-width:640px){.who-data .wd:last-child{grid-column:span 2}}
+#vEval .res-card .msg{margin-top:16px}
+#vEval .res-card .actions .btn{width:100%;min-width:0;box-sizing:border-box;max-width:100%}
+#vEval .res-card .actions .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#vEval .res-card .actions #bFinish{font-size:14.5px;padding-left:12px;padding-right:12px}
+#vEval .scale .track i:nth-child(1){background:rgba(243,161,92,.42)!important}
+#vEval .scale .track i:nth-child(2){background:rgba(70,214,138,.55)!important}
+#vEval .scale .track i:nth-child(3){background:rgba(127,209,240,.6)!important}
 </style>
 </head>
 <body>
@@ -1608,7 +1656,6 @@ function renderEval(){
     <div class="wd"><i>Departamento</i><b>${esc(e.departamento)||'—'}</b></div>
     <div class="wd"><i>Fecha de ingreso</i><b>${esc(fmtDate(e.fechaIngreso))||'—'}</b></div>
     <div class="wd"><i>Antigüedad</i><b>${(()=>{ const y=yearfrac(e.fechaIngreso,e.fechaEval); if(y==null) return '—'; const a=Math.floor(y), m=Math.floor((y-a)*12); return `${a} año${a===1?'':'s'} ${m} mes${m===1?'':'es'}`; })()}</b></div>
-    <div class="wd wd-jefe"><i>Jefe inmediato</i><b>${esc(e.jefe)}</b>${e.puestoJefe?`<small>${esc(e.puestoJefe)}</small>`:''}</div>
     <label class="wd wd-in"><i>Periodo de evaluación</i><input id="fPeriodo" value="${esc(e.periodo)}"></label>
     <label class="wd wd-in"><i>Fecha de evaluación</i><input type="date" id="fFecha" value="${esc(e.fechaEval)}"></label>
   </div>
