@@ -1457,7 +1457,7 @@ function candidates(c){
   return [...seen.values()];
 }
 // 1) coincidencia exacta Puesto+Depto+Unidad (como BUSCARV); 2) si no, Puesto+Unidad cuando solo hay una ponderación posible
-// 3) plantillas ligadas por persona (guías de Seguros, Sistemas, Legal y Tesorería del semestre ENE-JUN 26): [unidad, departamento, puesto] de la matriz
+// 3) plantillas ligadas por persona (guías de Seguros, Sistemas, Legal, Tesorería y Administración del semestre ENE-JUN 26): [unidad, departamento, puesto] de la matriz
 const LIGA_PLANTILLA = {
   "ARTURO RUIZ CARDONA": ["HONDA GONZALEZ GALLO","SEGUROS","ASESOR DE SEGUROS"],
   "CESAR ALAN MANCILLAS VILLA": ["SERVIOPERA","SEGUROS","COORDINADOR DE PRODUCTOS VANGUARDIA"],
@@ -1480,7 +1480,14 @@ const LIGA_PLANTILLA = {
   "ANA ISABEL HERRERA ORDAZ": ["SERVIOPERA", "TESORERIA", "TESORERO EGRESOS CHEQUES"],
   "CLAUDIA ALEJANDRA SEGURA VIZCARRA": ["SERVIOPERA", "TESORERIA", "TESORERO INGRESOS"],
   "NORA ILIANA HERRERA ARROYO": ["SERVIOPERA", "TESORERIA", "TESORERO EGRESOS CHEQUES"],
-  "NORMA ELIZABETH CUEVAS CELIS": ["SERVIOPERA", "TESORERIA", "TESORERO BANCA ELECTRONICA"]
+  "NORMA ELIZABETH CUEVAS CELIS": ["SERVIOPERA", "TESORERIA", "TESORERO BANCA ELECTRONICA"],
+  // Administración y Cobranza (guía equipo Paulina Godoy, ENE-JUN 26)
+  "JACKELINE ALEJANDRA CONTRERAS G. VALDIVIA": ["RENAULT AMERICAS", "ADMINISTRACION", "GERENTE ADMINISTRATIVO"],
+  "MARTHA ELENA GUARDADO GUIJARRO": ["SERVIOPERA", "ADMINISTRACION", "TRAINER DE CAJA"],
+  "SILVIA LUCERO SANCHEZ CORREA": ["HONDA VANGUARDIA GALERIAS", "ADMINISTRACION", "GERENTE ADMINISTRATIVO"],
+  "IVAN OSWALDO OROZCO MENESES": ["SERVIOPERA", "COBRANZA", "GERENTE DE COBRANZA"],
+  "MA MAGDALENA DURAN PARRA": ["SERVIOPERA", "TESORERIA", "JEFE DE TESORERIA"],
+  "NATALY BAUTISTA ROMO": ["KIA ALTARIA", "ADMINISTRACION", "GERENTE ADMINISTRATIVO"]
 };
 const lookup = c => { const m=MX.get(upKey(c.puesto)+upKey(c.departamento)+upKey(c.unidad)); if(m) return m; const lg=LIGA_PLANTILLA[(c.colaborador||'').trim().toUpperCase()]; if(lg){ const l=MX.get(upKey(lg[2])+upKey(lg[1])+upKey(lg[0])); if(l) return l; } const cs=candidates(c); return cs.length===1 ? cs[0] : null; };
 
