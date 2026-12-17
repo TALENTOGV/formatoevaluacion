@@ -1213,6 +1213,43 @@ button.av-grp:hover,button.av-grp.open{background:rgba(127,209,240,.07)}
 #vEval .scale .track i:nth-child(1){background:rgba(243,161,92,.42)!important}
 #vEval .scale .track i:nth-child(2){background:rgba(70,214,138,.55)!important}
 #vEval .scale .track i:nth-child(3){background:rgba(127,209,240,.6)!important}
+/* AZUR · agenda de citas */
+.az-book{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:0;border-radius:14px;padding:12px 12px;margin:0 0 14px;cursor:pointer;color:#fff;background:linear-gradient(120deg,#1C5FA8,#2E8FE0);box-shadow:0 10px 22px -12px rgba(28,95,168,.8);transition:transform .15s,box-shadow .15s}
+.az-book:hover{transform:translateY(-1px);box-shadow:0 14px 26px -12px rgba(28,95,168,.9)}
+.az-book>svg:last-child{margin-left:auto;flex:none;opacity:.85}
+.az-bic{width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.18);display:grid;place-items:center;flex:none}
+.az-bt{display:flex;flex-direction:column;gap:2px;min-width:0}.az-bt b{font-size:14px;line-height:1.25}.az-bt small{font-size:11.5px;line-height:1.3;opacity:.88}
+.bk{display:flex;flex-direction:column;gap:8px}
+.bk-sub{margin:0;font-size:13px;color:var(--ink-2);line-height:1.45}
+.bk-lbl{margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}.bk-lbl small{text-transform:none;letter-spacing:0;font-weight:500;color:var(--muted)}
+.bk-mot{display:grid;gap:6px}
+.bk-mot button{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 11px;font:600 13px Manrope,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.bk-mot i{width:16px;height:16px;border-radius:50%;border:2px solid #b4bfd0;flex:none}
+.bk-mot button.sel{border-color:#2E8FE0;background:#e9f4fd}.bk-mot button.sel i{border-color:#2E8FE0;background:radial-gradient(circle,#2E8FE0 0 4px,transparent 5px)}
+.bk-cal{border:1px solid var(--line);border-radius:12px;padding:8px 10px 10px;background:#fff}
+.bk-mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}.bk-mh b{font-size:13.5px;color:var(--ink)}
+.bk-mh button{border:0;background:transparent;color:var(--navy);width:30px;height:30px;border-radius:8px;display:grid;place-items:center;cursor:pointer}.bk-mh button:hover:not(:disabled){background:var(--sky-2)}.bk-mh button:disabled{opacity:.3;cursor:default}
+.bk-dw,.bk-days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.bk-dw span{font-size:10.5px;font-weight:700;color:var(--muted);padding:3px 0}
+.bk-days button{height:32px;border:0;border-radius:8px;background:#f1f5fb;font:600 12.5px Manrope,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.bk-days button:hover:not(:disabled){background:#dcecfb}
+.bk-days button:disabled{background:transparent;color:#c3c9d4;cursor:default}
+.bk-days button.hoy{box-shadow:inset 0 0 0 1.5px #7FD1F0}
+.bk-days button.sel{background:#1C5FA8;color:#fff}
+.bk-hrs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.bk-hrs button{height:34px;border:1px solid var(--line);border-radius:9px;background:#fff;font:700 13px Manrope,system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.bk-hrs button:hover:not(:disabled){border-color:#2E8FE0}.bk-hrs button.sel{background:#1C5FA8;border-color:#1C5FA8;color:#fff}.bk-hrs button:disabled{color:#c3c9d4;background:#f6f7f9;cursor:default}
+.bk-note{margin:2px 0 0;font-size:12px;color:var(--muted);line-height:1.45}
+.bk-in{width:100%;box-sizing:border-box;border:1.5px solid #c9d2df;border-radius:10px;padding:9px 11px;font:500 13.5px Manrope,system-ui,sans-serif;color:var(--ink);background:#fff;resize:vertical}
+.bk-in:focus{outline:3px solid rgba(46,143,224,.2);border-color:#2E8FE0}
+.bk-go{margin-top:6px;height:44px;border:0;border-radius:11px;background:#1C5FA8;color:#fff;font:700 14.5px Manrope,system-ui,sans-serif;cursor:pointer}
+.bk-go:disabled{background:#c3cbd8;cursor:not-allowed}
+.bk-sum{display:flex;gap:12px;align-items:center;border:1px solid #cfe3f7;background:#eef6fe;border-radius:12px;padding:10px 12px}
+.bk-sum>div:last-child{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:var(--ink-2)}.bk-sum>div:last-child b{font-size:13.5px;color:var(--ink)}
+.bk-d{width:48px;height:52px;border-radius:10px;background:#1C5FA8;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}.bk-d b{font-size:20px;line-height:1}.bk-d span{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
+.bk-send{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border-radius:11px;font:700 14px Manrope,system-ui,sans-serif;text-decoration:none;color:#fff}
+.bk-send.mail{background:#1C5FA8}.bk-send.wa{background:#1f9d55}.bk-send:hover{filter:brightness(1.08)}
+.bk-alt{font-size:12px;color:var(--muted);text-align:center}.bk-alt a{color:#1C5FA8;font-weight:600}
 </style>
 </head>
 <body>
@@ -2401,7 +2438,7 @@ const AZUR_FALLBACK = 'Esta consulta requiere validación con Capital Humano.';
   const body=$a('#azBody');
   const back = to => `<button class="az-back" data-go="${to}">${svg('<path d="m15 18-6-6 6-6"/>',16)} ${to==='home'?'Menú principal':'Regresar'}</button>`;
   function home(){
-    body.innerHTML = `<p class="az-hi">¡Hola! ¿En qué puedo ayudarte?</p><div class="az-cats">${AZUR_CATS.map(c=>`<button class="az-cat" data-cat="${c.id}"><span class="az-cic">${svg(ICS[c.ic])}</span>${esc(c.t)}${svg('<path d="m9 18 6-6-6-6"/>',16)}</button>`).join('')}</div>`;
+    body.innerHTML = `<button class="az-book" data-book="1"><span class="az-bic">${svg('<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4M8 14h3"/>',20)}</span><span class="az-bt"><b>Agendar cita con Planeación y Estructura</b><small>Capacitación del proceso · Documentar o modificar plantillas de evaluación</small></span>${svg('<path d="m9 18 6-6-6-6"/>',16)}</button><p class="az-hi">¡Hola! ¿En qué puedo ayudarte?</p><div class="az-cats">${AZUR_CATS.map(c=>`<button class="az-cat" data-cat="${c.id}"><span class="az-cic">${svg(ICS[c.ic])}</span>${esc(c.t)}${svg('<path d="m9 18 6-6-6-6"/>',16)}</button>`).join('')}</div>`;
     body.scrollTop=0; where='home';
   }
   function cat(id){
@@ -2428,10 +2465,106 @@ const AZUR_FALLBACK = 'Esta consulta requiere validación con Capital Humano.';
   }
   body.addEventListener('click',e=>{
     const b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.book){ book(); return; }
+    if(b.dataset.bk){ bookClick(b); return; }
     if(b.dataset.cat) cat(b.dataset.cat);
     else if(b.dataset.q) answer(b.dataset.q, b.closest('.az-rel') ? lastCat : where);
     else if(b.dataset.go){ if(b.dataset.go==='home') home(); else cat(b.dataset.go); }
   });
+  /* ---------- Agenda de citas con Planeación y Estructura ---------- */
+  const CITA = {motivo:'', fecha:null, hora:'', nombre:'', coment:'', mes:null};
+  const CITA_MOTIVOS = ['Capacitación del proceso de evaluación','Documentar o modificar plantillas de evaluación'];
+  const CITA_HORAS = ['09:00','10:00','11:00','12:00','13:00','15:00','16:00','17:00'];
+  const CITA_DUR = 60, CITA_DIAS = 60, CITA_TZ = '-06:00';
+  const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  const DSEM=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  const pad2=n=>String(n).padStart(2,'0');
+  const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+  const hoy0=()=>{ const d=new Date(); d.setHours(0,0,0,0); return d; };
+  const fechaLarga=d=>`${DSEM[d.getDay()]} ${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`;
+  const horaFin=h=>{ const [H,M]=h.split(':').map(Number); const t=H*60+M+CITA_DUR; return `${pad2(Math.floor(t/60))}:${pad2(t%60)}`; };
+  function slotPasado(d,h){ const [H,M]=h.split(':').map(Number); const x=new Date(d); x.setHours(H,M,0,0); return x.getTime() < Date.now()+60*60000; }
+  function diaOk(d){ const t=hoy0(), max=new Date(t); max.setDate(max.getDate()+CITA_DIAS); const w=d.getDay(); return w>0 && w<6 && d>=t && d<=max && CITA_HORAS.some(h=>!slotPasado(d,h)); }
+  function calHTML(){
+    const m=CITA.mes, y=m.getFullYear(), mo=m.getMonth(), first=new Date(y,mo,1), off=(first.getDay()+6)%7, days=new Date(y,mo+1,0).getDate();
+    const t=hoy0(), minM=new Date(t.getFullYear(),t.getMonth(),1), maxD=new Date(t); maxD.setDate(maxD.getDate()+CITA_DIAS); const maxM=new Date(maxD.getFullYear(),maxD.getMonth(),1);
+    let cells=''; for(let i=0;i<off;i++) cells+='<span></span>';
+    for(let dd=1; dd<=days; dd++){ const d=new Date(y,mo,dd), ok=diaOk(d), sel=CITA.fecha && ymd(d)===ymd(CITA.fecha), td=ymd(d)===ymd(t);
+      cells+=`<button type="button" data-bk="dia" data-d="${ymd(d)}" class="${sel?'sel ':''}${td?'hoy':''}" ${ok?'':'disabled'}>${dd}</button>`; }
+    return `<div class="bk-cal"><div class="bk-mh"><button type="button" data-bk="mes" data-m="-1" ${m<=minM?'disabled':''} aria-label="Mes anterior">${svg('<path d="m15 18-6-6 6-6"/>',16)}</button><b>${MESES[mo][0].toUpperCase()+MESES[mo].slice(1)} ${y}</b><button type="button" data-bk="mes" data-m="1" ${m>=maxM?'disabled':''} aria-label="Mes siguiente">${svg('<path d="m9 18 6-6-6-6"/>',16)}</button></div>
+      <div class="bk-dw"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="bk-days">${cells}</div></div>`;
+  }
+  function horasHTML(){
+    if(!CITA.fecha) return `<p class="bk-note">Elige un día en el calendario para ver los horarios.</p>`;
+    return `<div class="bk-hrs">${CITA_HORAS.map(h=>`<button type="button" data-bk="hora" data-h="${h}" class="${CITA.hora===h?'sel':''}" ${slotPasado(CITA.fecha,h)?'disabled':''}>${h}</button>`).join('')}</div>`;
+  }
+  function citaLista(){ return CITA.motivo && CITA.fecha && CITA.hora && CITA.nombre.trim().length>2; }
+  function book(){
+    if(!CITA.mes){ const t=hoy0(); CITA.mes=new Date(t.getFullYear(),t.getMonth(),1); }
+    if(!CITA.nombre && typeof currentBoss==='string' && currentBoss) CITA.nombre=currentBoss;
+    body.innerHTML = back('home')+`<div class="bk">
+      <h4 class="az-h">Agendar cita con Planeación y Estructura</h4>
+      <p class="bk-sub">Sesión de ${CITA_DUR} minutos con Capital Humano. Elige el motivo, el día y la hora.</p>
+      <div class="bk-lbl">1 · Motivo</div>
+      <div class="bk-mot">${CITA_MOTIVOS.map((t,k)=>`<button type="button" data-bk="mot" data-k="${k}" class="${CITA.motivo===t?'sel':''}"><i></i>${esc(t)}</button>`).join('')}</div>
+      <div class="bk-lbl">2 · Día</div><div id="bkCal">${calHTML()}</div>
+      <div class="bk-lbl">3 · Hora <small>(hora del centro de México)</small></div><div id="bkHrs">${horasHTML()}</div>
+      <div class="bk-lbl">4 · Tus datos</div>
+      <input class="bk-in" id="bkNom" placeholder="Tu nombre completo" maxlength="80" value="${esc(CITA.nombre)}">
+      <textarea class="bk-in" id="bkCom" rows="2" maxlength="300" placeholder="Agencia, puesto o tema a revisar (opcional)">${esc(CITA.coment)}</textarea>
+      <button type="button" class="bk-go" data-bk="reservar" ${citaLista()?'':'disabled'}>Reservar cita</button>
+    </div>`;
+    body.scrollTop=0; where='home'; setPose('explicando',3000);
+    const nom=$a('#bkNom'), com=$a('#bkCom');
+    nom.addEventListener('input',()=>{ CITA.nombre=nom.value; $a('.bk-go').disabled=!citaLista(); });
+    com.addEventListener('input',()=>{ CITA.coment=com.value; });
+  }
+  function citaTextos(){
+    const f=CITA.fecha, ini=CITA.hora, fin=horaFin(ini);
+    const su=`Cita Planeación y Estructura · ${CITA.motivo} · ${CITA.nombre.trim()}`;
+    const txt=`📅 *Solicitud de cita · Planeación y Estructura*\n\nMotivo: ${CITA.motivo}\nFecha: ${fechaLarga(f)}\nHora: ${ini} a ${fin} (hora del centro de México)\nSolicita: ${CITA.nombre.trim()}${CITA.coment.trim()?`\nComentarios: ${CITA.coment.trim()}`:''}\n\nEnviado desde el portal de Evaluación del Desempeño.`;
+    const plano=txt.replace(/\*/g,'');
+    const d=ymd(f), sIso=`${d}T${ini}:00${CITA_TZ}`, eIso=`${d}T${fin}:00${CITA_TZ}`;
+    const z=iso=>new Date(iso).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+    return {su, txt, plano, sIso, eIso, sZ:z(sIso), eZ:z(eIso)};
+  }
+  function icsFile(t){
+    const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Grupo Vanguardia//Evaluacion del Desempeno//ES','BEGIN:VEVENT',
+      `UID:${Date.now()}-${Math.random().toString(36).slice(2)}@grupovanguardia`,`DTSTAMP:${new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')}`,
+      `DTSTART:${t.sZ}`,`DTEND:${t.eZ}`,`SUMMARY:${t.su.replace(/[,;]/g,' ')}`,`DESCRIPTION:${t.plano.replace(/\n/g,'\\n').replace(/[,;]/g,' ')}`,
+      `ATTENDEE;CN=Planeación y Estructura;RSVP=TRUE:mailto:${RH_EMAIL}`,'END:VEVENT','END:VCALENDAR'];
+    return new Blob([L.join('\r\n')],{type:'text/calendar;charset=utf-8'});
+  }
+  function reservar(){
+    const t=citaTextos(), q=encodeURIComponent;
+    const ow=`https://outlook.office.com/calendar/deeplink/compose?subject=${q(t.su)}&body=${q(t.plano)}&startdt=${q(t.sIso)}&enddt=${q(t.eIso)}&to=${q(RH_EMAIL)}&path=%2Fcalendar%2Faction%2Fcompose&rru=addevent`;
+    const gc=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${q(t.su)}&dates=${t.sZ}/${t.eZ}&details=${q(t.plano)}&add=${q(RH_EMAIL)}&ctz=America/Mexico_City`;
+    const ml=`mailto:${RH_EMAIL}?subject=${q(t.su)}&body=${q(t.plano)}`;
+    const wa=`whatsapp://send?phone=${RH_WHATSAPP}&text=${q(t.txt)}`;
+    body.innerHTML = `<button class="az-back" data-bk="editar">${svg('<path d="m15 18-6-6 6-6"/>',16)} Cambiar datos</button><div class="bk">
+      <h4 class="az-h">¡Casi listo! Envía tu invitación</h4>
+      <div class="bk-sum"><div class="bk-d"><b>${CITA.fecha.getDate()}</b><span>${MESES[CITA.fecha.getMonth()].slice(0,3)}</span></div>
+        <div><b>${esc(CITA.motivo)}</b><span>${esc(fechaLarga(CITA.fecha))}</span><span>${CITA.hora} a ${horaFin(CITA.hora)} h · ${esc(CITA.nombre.trim())}</span></div></div>
+      <p class="bk-sub">Para apartar el horario, envía la invitación a Planeación y Estructura por correo o por WhatsApp:</p>
+      <a class="bk-send mail" href="${ow}" target="_blank" rel="noopener">${svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',18)} Enviar invitación por correo</a>
+      <a class="bk-send wa" href="${wa}">${svg('<path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.3A8.5 8.5 0 1 1 20.5 11.6z"/>',18)} Enviar por WhatsApp</a>
+      <div class="bk-alt">Otras opciones: <a href="${ml}">Correo (app)</a> · <a href="${gc}" target="_blank" rel="noopener">Google Calendar</a> · <a href="#" data-bk="ics">Descargar al calendario (.ics)</a></div>
+      <p class="bk-note">La invitación por correo abre Outlook con la cita ya llenada; solo da clic en <b>Enviar</b>. Tu cita queda confirmada cuando Planeación y Estructura la acepte o te responda.</p>
+    </div>`;
+    body.scrollTop=0; setPose('aprobando',4000);
+    body.querySelector('[data-bk="ics"]').addEventListener('click',ev=>{ ev.preventDefault(); const a=document.createElement('a'); a.href=URL.createObjectURL(icsFile(t)); a.download='Cita_Planeacion_y_Estructura.ics'; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500); });
+  }
+  function bookClick(b){
+    const k=b.dataset.bk;
+    if(k==='mot'){ CITA.motivo=CITA_MOTIVOS[+b.dataset.k]; body.querySelectorAll('.bk-mot button').forEach(x=>x.classList.toggle('sel',x===b)); }
+    else if(k==='mes'){ CITA.mes=new Date(CITA.mes.getFullYear(),CITA.mes.getMonth()+(+b.dataset.m),1); $a('#bkCal').innerHTML=calHTML(); return; }
+    else if(k==='dia'){ const [Y,M,D]=b.dataset.d.split('-').map(Number); CITA.fecha=new Date(Y,M-1,D); if(CITA.hora && slotPasado(CITA.fecha,CITA.hora)) CITA.hora=''; $a('#bkCal').innerHTML=calHTML(); $a('#bkHrs').innerHTML=horasHTML(); }
+    else if(k==='hora'){ CITA.hora=b.dataset.h; $a('#bkHrs').innerHTML=horasHTML(); }
+    else if(k==='reservar'){ if(citaLista()) reservar(); return; }
+    else if(k==='editar'){ book(); return; }
+    const go=$a('.bk-go'); if(go) go.disabled=!citaLista();
+  }
+
   $a('#azAsk').addEventListener('submit',e=>{ e.preventDefault(); const q=$a('#azQ').value.trim(); if(!q) return; $a('#azQ').value=''; ask(q); });
 
   // Eventos del portal
