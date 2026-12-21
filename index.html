@@ -1494,7 +1494,9 @@ const LIGA_PLANTILLA = {
   "SILVIA BERNAL GUZMAN": ["RENAULT AMERICAS", "COBRANZA", "AUXILIAR DE CARTERAS"],
   "DANIEL MARTIN ROBLES GOMEZ": ["SERVIOPERA", "COBRANZA", "AUXILIAR DE CARTERAS"],
   "LUIS ENRIQUE PEREZ GONZALEZ": ["SERVIOPERA", "COBRANZA", "AUXILIAR DE CARTERAS"],
-  "ROBERTO ROCHA CROW": ["SERVIOPERA", "COBRANZA", "AUXILIAR DE CARTERAS"]
+  "ROBERTO ROCHA CROW": ["SERVIOPERA", "COBRANZA", "AUXILIAR DE CARTERAS"],
+  // Servicio técnico (puesto documentado de su agencia)
+  "ARTURO RICARDO DELGADO SANCHEZ": ["BODY BMW", "SERVICIO TECNICO", "LAVADOR"]
 };
 const lookup = c => { const m=MX.get(upKey(c.puesto)+upKey(c.departamento)+upKey(c.unidad)); if(m) return m; const lg=LIGA_PLANTILLA[(c.colaborador||'').trim().toUpperCase()]; if(lg){ const l=MX.get(upKey(lg[2])+upKey(lg[1])+upKey(lg[0])); if(l) return l; } const cs=candidates(c); return cs.length===1 ? cs[0] : null; };
 
