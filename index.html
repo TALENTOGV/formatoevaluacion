@@ -1671,17 +1671,21 @@ const stLabel = s => s==='completa'?'Completa':(s==='borrador'?'En proceso':'Pen
 const stPill = (s,e) => e?.enviadoAt ? '<span class="pill p-sent">Correo enviado</span>' : (s==='completa'?'<span class="pill p-done">Completa</span>':(s==='borrador'?'<span class="pill p-proc">En proceso</span>':'<span class="pill p-pend">Pendiente</span>'));
 function nextPending(afterId){
   const t=teamOf(currentBoss); const i=afterId?t.findIndex(c=>c.id===afterId):-1;
-  return t.slice(i+1).concat(t.slice(0,Math.max(i,0))).find(c=>statusOf(c.id)!=='completa' && !c.ev && c.id!==afterId) || null;
+  return t.slice(i+1).concat(t.slice(0,Math.max(i,0))).find(c=>statusOf(c.id)!=='completa' && !c.ev && !isNA(c) && c.id!==afterId) || null;
 }
+// «No aplica»: registrado por Capital Humano (columna L = NO APLICADA) o enviado desde esta sesión
+function isNA(c){ return !!(c && (c.na || NOAPLICA[c.id]?.enviadoAt)); }
 function renderTeam(){
   const team=teamOf(currentBoss); const b=bosses().find(x=>norm(x.name)===norm(currentBoss));
   $('#bossName').textContent=currentBoss; $('#bossPuesto').textContent=b?.puesto||'';
   let comp=0, proc=0, sent=0, sum=0;
   team.forEach(c=>{ const s=statusOf(c.id); if(s==='completa'){ comp++; sum+=EVALS[c.id].total||0; } else if(s==='borrador') proc++; if(EVALS[c.id]?.enviadoAt) sent++; });
-  const regN=team.filter(c=>c.ev).length, doneT=team.filter(c=>c.ev||statusOf(c.id)==='completa').length;
-  const pend=team.length-comp, pct=team.length?Math.round(doneT/team.length*100):0;
+  // los «No aplica» (registrados por CH o enviados desde esta sesión) no cuentan en el avance
+  const apl=team.filter(c=>!isNA(c));
+  const regN=apl.filter(c=>c.ev).length, doneT=apl.filter(c=>c.ev||statusOf(c.id)==='completa').length;
+  const pend=team.length-comp, pct=apl.length?Math.round(doneT/apl.length*100):0;
   const rk=bossRank(currentBoss);
-  $('#teamProg').innerHTML=`<div class="lbl"><span><b>${doneT} de ${team.length}</b> evaluaciones completas</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div>${rk?`<div class="rank-pos"><span class="rk-flag">🏁</span><span>Vas en el <b>lugar ${rk.pos}</b> de ${rk.n} jefes del Circuito Vanguardia${rk.pct===0?' · registra tu primera evaluación para avanzar':(rk.pos===1?' · ¡vas a la cabeza!':'')}</span></div>`:''}`;
+  $('#teamProg').innerHTML=`<div class="lbl"><span><b>${doneT} de ${apl.length}</b> evaluaciones completas</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div>${rk?`<div class="rank-pos"><span class="rk-flag">🏁</span><span>Vas en el <b>lugar ${rk.pos}</b> de ${rk.n} jefes del Circuito Vanguardia${rk.pct===0?' · registra tu primera evaluación para avanzar':(rk.pos===1?' · ¡vas a la cabeza!':'')}</span></div>`:''}`;
   const nx=nextPending(null);
   $('#nextBox').innerHTML = !team.length ? '' : nx
     ? `<div class="next"><span class="av" style="background:rgba(255,255,255,.14);color:#fff">${esc(initials(nx.colaborador))}</span><div><div class="t">${comp?'Siguiente evaluación':'Comienza con'}</div><div class="nm">${esc(nx.colaborador)}</div></div><button class="btn" id="goNext">${statusOf(nx.id)==='borrador'?'Continuar':'Evaluar'} ${IC.arrow}</button></div>`
@@ -1689,13 +1693,13 @@ function renderTeam(){
   if(!nx && team.length && !TEAMDONE[currentBoss]){ TEAMDONE[currentBoss]=1; window.azurEvent && setTimeout(()=>azurEvent('teamdone'),400); }
   if($('#goNext')) $('#goNext').onclick=()=>openEval(nx);
   if($('#goTeamPdf')) $('#goTeamPdf').onclick=()=>$('#teamPdf').click();
-  $('#fAll').textContent=team.length; const doneN=team.filter(c=>c.ev||statusOf(c.id)==='completa').length; $('#fPend').textContent=team.length-doneN; $('#fComp').textContent=doneN;
+  $('#fAll').textContent=team.length; const doneN=apl.filter(c=>c.ev||statusOf(c.id)==='completa').length; $('#fPend').textContent=apl.length-doneN; $('#fComp').textContent=doneN;
   document.querySelectorAll('#teamFilter button').forEach(x=>x.classList.toggle('on',x.dataset.f===teamFilter));
   $('#teamSearchWrap').hidden = team.length<8;
   $('#teamPdf').disabled=!comp; $('#teamXlsx').disabled=!team.length;
   $('#teamPdf').title = comp ? 'PDF con las evaluaciones completas, una por hoja' : 'Disponible cuando completes al menos una evaluación';
   const q=norm(teamQuery);
-  const shown=team.filter(c=>{ const s=statusOf(c.id), dn=s==='completa'||c.ev; if(teamFilter==='pend'&&dn) return false; if(teamFilter==='comp'&&!dn) return false; return !q || norm(c.colaborador+' '+c.puesto).includes(q); });
+  const shown=team.filter(c=>{ const s=statusOf(c.id), dn=s==='completa'||c.ev, na=isNA(c); if(teamFilter==='pend'&&(dn||na)) return false; if(teamFilter==='comp'&&(!dn||na)) return false; return !q || norm(c.colaborador+' '+c.puesto).includes(q); });
   $('#teamList').innerHTML = shown.length ? shown.map(c=>{
     const s=statusOf(c.id), e=EVALS[c.id], doc = e ? e.documentado : !!lookup(c), avc = (s==='completa'||c.ev)?'s-done':(s==='borrador'?'s-proc':'');
     if(c.ev) return `<div class="row row-done" data-id="${esc(c.id)}"><span class="av s-done">${esc(initials(c.colaborador))}</span><span style="min-width:0"><div class="nm">${esc(c.colaborador)}</div><div class="sub">${esc(c.puesto)} · ${esc(c.unidad)}</div></span><span class="st"><span class="pill p-reg">${c.na?'✓ No aplica':'✓ Completa'}</span></span><span class="score"><span class="muted" style="font-weight:500">—</span></span><span class="go done-lbl"><span>Registrada</span></span></div>`;
@@ -2942,9 +2946,9 @@ function openNoAplica(cur){
 /* ---------- Lugar del jefe entre todos los jefes (por % registrado en Capital Humano) ---------- */
 function bossRank(name){
   if(!name) return null;
-  const M=new Map(); ROSTER.forEach(r=>{ const k=norm(r.jefe); if(!k) return; const o=M.get(k)||{t:0,e:0}; o.t++; if(r.ev) o.e++; M.set(k,o); });
+  const M=new Map(); ROSTER.forEach(r=>{ const k=norm(r.jefe); if(!k) return; const o=M.get(k)||{t:0,e:0}; if(!r.na){ o.t++; if(r.ev) o.e++; } M.set(k,o); });   /* los «No aplica» no cuentan */
   // Orden: % registrado (mayor arriba); en empate, menos colaboradores arriba; luego nombre
-  const L=[...M.entries()].map(([k,o])=>({k,pct:o.t?o.e/o.t:0,e:o.e,t:o.t})).sort((a,b)=>b.pct-a.pct||a.t-b.t||b.e-a.e||a.k.localeCompare(b.k,'es'));
+  const L=[...M.entries()].filter(([k,o])=>o.t>0).map(([k,o])=>({k,pct:o.e/o.t,e:o.e,t:o.t})).sort((a,b)=>b.pct-a.pct||a.t-b.t||b.e-a.e||a.k.localeCompare(b.k,'es'));
   const i=L.findIndex(x=>x.k===norm(name)); if(i<0) return null;
   return {pos:i+1, n:L.length, pct:L[i].pct};
 }
