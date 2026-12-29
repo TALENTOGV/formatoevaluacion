@@ -1505,7 +1505,9 @@ const LIGA_PLANTILLA = {
   "ARTURO RICARDO DELGADO SANCHEZ": ["BODY BMW", "SERVICIO TECNICO", "LAVADOR"],
   // Arrendamiento automotriz (plantilla de su agencia, documentada en VENTAS AUTOS NUEVOS)
   "PABLO FERNANDO PEREZ HERNANDEZ": ["GEELY GALERIAS", "VENTAS AUTOS NUEVOS", "EJECUTIVO COMERCIAL DE ARRENDAMIENTO AUTOMOTRIZ"],
-  "LILIANA MARTINEZ RAMIREZ": ["HONDA GONZALEZ GALLO", "VENTAS AUTOS NUEVOS", "EJECUTIVO COMERCIAL DE ARRENDAMIENTO AUTOMOTRIZ"]
+  "LILIANA MARTINEZ RAMIREZ": ["HONDA GONZALEZ GALLO", "VENTAS AUTOS NUEVOS", "EJECUTIVO COMERCIAL DE ARRENDAMIENTO AUTOMOTRIZ"],
+  // Asesor web de autos (Honda Colima)
+  "CARLOS RUBEN CASILLAS CORDOVA": ["HONDA VANGUARDIA COLIMA", "VENTAS AUTOS NUEVOS", "ASESOR WEB"]
 };
 const lookup = c => { const m=MX.get(upKey(c.puesto)+upKey(c.departamento)+upKey(c.unidad)); if(m) return m; const lg=LIGA_PLANTILLA[(c.colaborador||'').trim().toUpperCase()]; if(lg){ const l=MX.get(upKey(lg[2])+upKey(lg[1])+upKey(lg[0])); if(l) return l; } const cs=candidates(c); return cs.length===1 ? cs[0] : null; };
 
