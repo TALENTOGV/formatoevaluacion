@@ -1462,6 +1462,7 @@ function candidates(c){
 // 1) coincidencia exacta Puesto+Depto+Unidad (como BUSCARV); 2) si no, Puesto+Unidad cuando solo hay una ponderación posible
 // 3) plantillas ligadas por persona (guías de Seguros, Sistemas, Legal, Tesorería, Administración y Cobranza del semestre ENE-JUN 26): [unidad, departamento, puesto] de la matriz
 const LIGA_PLANTILLA = {
+  "BENJAMIN QUIRARTE AMAYA": ["VANRENTA","CONTABILIDAD","Analista Contable de Cuentas por Pagar"],
   "ARTURO RUIZ CARDONA": ["HONDA GONZALEZ GALLO","SEGUROS","ASESOR DE SEGUROS"],
   "CESAR ALAN MANCILLAS VILLA": ["SERVIOPERA","SEGUROS","COORDINADOR DE PRODUCTOS VANGUARDIA"],
   "JONATHAN ALEJANDRO ESPINOZA VALDIVIA": ["SERVIOPERA","SEGUROS","JEFE ADMINISTRATIVO DE FINANCIAMIENTOS, PRODUCTOS VANGUARDIA Y SINIESTROS"],
@@ -1515,7 +1516,12 @@ const LIGA_PLANTILLA = {
   "VERONICA AISPURO VELARDE": ["VANRENTA", "COMERCIAL", "GERENTE DE VENTAS OCCIDENTE"],
   "FERNANDO ROMO GODINEZ": ["CO-WORKING QUERETARO", "COMERCIAL", "GERENTE DE VENTAS BAJIO"],
   // BMW Galerías usa la plantilla de Gerente Comercial de BMW Vanguardia Motors
-  "GIBRAN DIPP ORDAZ": ["BMW VANGUARDIA MOTORS", "VENTAS AUTOS NUEVOS", "GERENTE COMERCIAL"]
+  "GIBRAN DIPP ORDAZ": ["BMW VANGUARDIA MOTORS", "VENTAS AUTOS NUEVOS", "GERENTE COMERCIAL"],
+  // Contabilidad Vanrenta (guía Contabilidad/Finanzas DIV FIN)
+  "GUILLERMO VERGARA CONTRERAS": ["VANRENTA", "CONTABILIDAD", "ANALISTA CONTABLE 2"],
+  "HERIBERTO GARCIA GALLEGOS": ["VANRENTA", "CONTABILIDAD", "ANALISTA CONTABLE DE INGRESOS (RENTAS)"],
+  "JORGE ZAID LOPEZ CHITICA": ["VANRENTA", "CONTABILIDAD", "ANALISTA CONTABLE 3"],
+  "MARTHA EDITH SANCHEZ NUÑEZ": ["VANRENTA", "CONTABILIDAD", "ANALISTA CONTABLE DE EGRESOS"]
 };
 const lookup = c => { const m=MX.get(upKey(c.puesto)+upKey(c.departamento)+upKey(c.unidad)); if(m) return m; const lg=LIGA_PLANTILLA[(c.colaborador||'').trim().toUpperCase()]; if(lg){ const l=MX.get(upKey(lg[2])+upKey(lg[1])+upKey(lg[0])); if(l) return l; } const cs=candidates(c); return cs.length===1 ? cs[0] : null; };
 
